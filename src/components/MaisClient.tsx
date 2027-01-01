@@ -168,7 +168,7 @@ export function MaisClient({
       acoesCabecalho={
         <Link
           href="/configuracao-inicial"
-          className="btn-touch inline-flex items-center gap-1.5 rounded-xl border border-[#0F5C5E] bg-[#E9F4F4] px-3.5 py-2 text-xs font-bold text-[#0B4749]"
+          className="btn-touch inline-flex items-center gap-1.5 rounded-xl border border-[#EB5A1E] bg-[#FFF1EB] px-3.5 py-2 text-xs font-bold text-[#D14A13]"
         >
           <Sparkles className="h-4 w-4" />
           <span>Assistente 6 passos</span>
@@ -178,16 +178,16 @@ export function MaisClient({
       <div className="mx-auto max-w-6xl space-y-5">
         {/* Atalhos rápidos no celular para páginas que ficam fora da barra inferior */}
         <div className="grid grid-cols-3 gap-2 lg:hidden">
-          <Link href="/hoje" className="btn-touch flex items-center justify-center rounded-xl border border-[#E5E2DB] bg-white text-xs font-bold">
+          <Link href="/hoje" className="btn-touch flex items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-xs font-bold">
             Hoje
           </Link>
-          <Link href="/reservas" className="btn-touch flex items-center justify-center rounded-xl border border-[#E5E2DB] bg-white text-xs font-bold">
+          <Link href="/reservas" className="btn-touch flex items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-xs font-bold">
             Reservas
           </Link>
-          <Link href="/caixa" className="btn-touch flex items-center justify-center rounded-xl border border-[#E5E2DB] bg-white text-xs font-bold">
+          <Link href="/caixa" className="btn-touch flex items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-xs font-bold">
             Caixa
           </Link>
-          <Link href="/clientes" className="btn-touch flex items-center justify-center rounded-xl border border-[#E5E2DB] bg-white text-xs font-bold">
+          <Link href="/clientes" className="btn-touch flex items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-xs font-bold">
             Clientes
           </Link>
         </div>
@@ -203,8 +203,8 @@ export function MaisClient({
                 onClick={() => setSecao(a.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-bold transition ${
                   secao === a.id
-                    ? "bg-[#0F5C5E] text-white"
-                    : "border border-[#E5E2DB] bg-white text-[#3E464D] hover:bg-[#F1EFEA]"
+                    ? "bg-[#EB5A1E] text-white"
+                    : "border border-[#E4E4E7] bg-white text-[#3E3E44] hover:bg-[#EAEAEF]"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -226,16 +226,16 @@ export function MaisClient({
         {/* SEÇÃO 1: COMPRAS, CSV E INVENTÁRIO */}
         {secao === "compras" && (
           <div className="space-y-4">
-            <section className="rounded-2xl border border-[#E5E2DB] bg-white p-5">
+            <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
               <h2 className="text-base font-bold">Entrada de mercadoria via CSV (com prévia segura)</h2>
-              <p className="mt-1 text-xs text-[#565E66]">
+              <p className="mt-1 text-xs text-[#64646C]">
                 Nada altera o estoque durante a prévia. Ao confirmar, o lote entra em transação única com chave de idempotência.
               </p>
               <textarea
                 rows={5}
                 value={csvTexto}
                 onChange={(e) => setCsvTexto(e.target.value)}
-                className="mt-3 w-full rounded-xl border border-[#CFCBC1] bg-[#F8F7F4] p-3 font-mono text-xs"
+                className="mt-3 w-full rounded-xl border border-[#D4D4D8] bg-[#F5F5F6] p-3 font-mono text-xs"
               />
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
@@ -260,7 +260,7 @@ export function MaisClient({
                       }
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C2024] px-4 py-2.5 text-xs font-bold text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0B0B0C] px-4 py-2.5 text-xs font-bold text-white"
                 >
                   <Upload className="h-4 w-4" />
                   <span>Gerar prévia sem gravar</span>
@@ -287,7 +287,7 @@ export function MaisClient({
                         }
                       }
                     }}
-                    className="rounded-xl bg-[#0F5C5E] px-4 py-2.5 text-xs font-bold text-white"
+                    className="rounded-full bg-[#EB5A1E] px-4 py-2.5 text-xs font-bold text-white"
                   >
                     Confirmar entrada ({previaCsv.totalPecas} peças ·{" "}
                     {formatarReais(previaCsv.totalCustoCentavos)})
@@ -318,23 +318,23 @@ export function MaisClient({
                       }
                     }
                   }}
-                  className="rounded-xl border border-[#CFCBC1] bg-white px-4 py-2.5 text-xs font-bold"
+                  className="rounded-xl border border-[#D4D4D8] bg-white px-4 py-2.5 text-xs font-bold"
                 >
                   Iniciar inventário cego
                 </button>
               </div>
             </section>
 
-            <section className="rounded-2xl border border-[#E5E2DB] bg-white p-5">
+            <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
               <h3 className="mb-3 text-sm font-bold">Lotes de entrada registrados</h3>
               {lotes.length === 0 ? (
-                <p className="text-xs text-[#565E66]">Nenhum lote importado ainda.</p>
+                <p className="text-xs text-[#64646C]">Nenhum lote importado ainda.</p>
               ) : (
                 <div className="space-y-2 text-xs">
                   {lotes.map((l) => (
                     <div
                       key={String(l.id)}
-                      className="flex flex-wrap justify-between rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] px-3 py-2"
+                      className="flex flex-wrap justify-between rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] px-3 py-2"
                     >
                       <span>
                         <strong>{String(l.origem).toUpperCase()}</strong> · {String(l.total_pecas)} peça(s) ·{" "}
@@ -355,14 +355,14 @@ export function MaisClient({
         {/* SEÇÃO 2: FINANCEIRO E RELATÓRIOS */}
         {secao === "relatorios" && relatorios && (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E5E2DB] bg-white p-4">
-              <div className="text-xs text-[#565E66]">
-                <p className="font-bold text-[#1C2024]">Critérios transparentes</p>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-4">
+              <div className="text-xs text-[#64646C]">
+                <p className="font-bold text-[#0B0B0C]">Critérios transparentes</p>
                 <p>{relatorios.definicoesIndicadores.margemBruta}</p>
               </div>
               <a
                 href="/api/hoje?tipo=exportar_csv"
-                className="btn-touch inline-flex items-center gap-1.5 rounded-xl bg-[#0F5C5E] px-4 py-2 text-xs font-bold text-white"
+                className="btn-touch inline-flex items-center gap-1.5 rounded-full bg-[#EB5A1E] px-4 py-2 text-xs font-bold text-white"
               >
                 <Download className="h-4 w-4" />
                 <span>Exportar CSV seguro</span>
@@ -370,28 +370,28 @@ export function MaisClient({
             </div>
 
             <div className="grid gap-4 lg:grid-cols-2">
-              <section className="rounded-2xl border border-[#E5E2DB] bg-white p-5">
+              <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
                 <h2 className="mb-3 text-base font-bold">Curva ABC e margem bruta por modelo</h2>
                 {relatorios.curvaAbc.length === 0 ? (
-                  <p className="text-xs text-[#565E66]">Conclua vendas para popular a curva ABC.</p>
+                  <p className="text-xs text-[#64646C]">Conclua vendas para popular a curva ABC.</p>
                 ) : (
                   <div className="space-y-2 text-xs">
                     {relatorios.curvaAbc.map((m) => (
                       <div
                         key={m.referencia}
-                        className="flex items-center justify-between rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] p-3"
+                        className="flex items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3"
                       >
                         <div>
-                          <span className="mr-2 rounded bg-[#1C2024] px-1.5 py-0.5 font-bold text-white">
+                          <span className="mr-2 rounded bg-[#0B0B0C] px-1.5 py-0.5 font-bold text-white">
                             {m.classeAbc}
                           </span>
                           <strong>{m.nome}</strong> ({m.pecasVendidas} un.)
                         </div>
                         <div className="text-right">
-                          <p className="tabular-nums font-bold text-[#0F5C5E]">
+                          <p className="tabular-nums font-bold text-[#EB5A1E]">
                             {formatarReais(m.receitaLiquidaCentavos)}
                           </p>
-                          <p className="text-[11px] text-[#565E66]">
+                          <p className="text-[11px] text-[#64646C]">
                             Margem bruta:{" "}
                             {m.margemBrutaPct !== null ? `${m.margemBrutaPct}%` : "Custo pendente"}
                           </p>
@@ -402,17 +402,17 @@ export function MaisClient({
                 )}
               </section>
 
-              <section className="rounded-2xl border border-[#E5E2DB] bg-white p-5">
+              <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
                 <h2 className="mb-3 text-base font-bold">Contas a pagar / receber e conciliação</h2>
                 <div className="space-y-2 text-xs">
                   {relatorios.titulosFinanceiros.map((t) => (
                     <div
                       key={String(t.id)}
-                      className="flex items-center justify-between rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] px-3 py-2"
+                      className="flex items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] px-3 py-2"
                     >
                       <div>
                         <p className="font-bold">{String(t.descricao)}</p>
-                        <p className="text-[11px] text-[#565E66]">
+                        <p className="text-[11px] text-[#64646C]">
                           {String(t.categoria)} · Vence {formatarDataCurta(String(t.vencimento))}
                         </p>
                       </div>
@@ -464,7 +464,7 @@ export function MaisClient({
                     }
                   }
                 }}
-                className="space-y-3 rounded-2xl border border-[#E5E2DB] bg-white p-5"
+                className="space-y-3 rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5"
               >
                 <h2 className="text-base font-bold">Configuração fiscal assistida (UF: SC)</h2>
                 <div>
@@ -472,7 +472,7 @@ export function MaisClient({
                   <select
                     value={regimeInput}
                     onChange={(e) => setRegimeInput(e.target.value)}
-                    className="w-full rounded-xl border border-[#CFCBC1] bg-white px-3 text-sm"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-sm"
                   >
                     <option value="nao_validado">Ainda não validado pelo contador</option>
                     <option value="simples_nacional">Simples Nacional</option>
@@ -486,7 +486,7 @@ export function MaisClient({
                     value={ieInput}
                     onChange={(e) => setIeInput(e.target.value)}
                     placeholder="Preencher quando obtida na SEF/SC"
-                    className="w-full rounded-xl border border-[#CFCBC1] px-3 text-sm"
+                    className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -495,27 +495,27 @@ export function MaisClient({
                     value={contadorInput}
                     onChange={(e) => setContadorInput(e.target.value)}
                     placeholder="Nome e CRC do contador"
-                    className="w-full rounded-xl border border-[#CFCBC1] px-3 text-sm"
+                    className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-[#0F5C5E] py-3 text-sm font-bold text-white"
+                  className="w-full rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white"
                 >
                   Salvar cadastro fiscal
                 </button>
               </form>
 
-              <section className="rounded-2xl border border-[#E5E2DB] bg-white p-5">
+              <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
                 <h2 className="mb-3 text-base font-bold">Documentos emitidos (Simulação)</h2>
                 {fiscal.documentos.length === 0 ? (
-                  <p className="text-xs text-[#565E66]">Nenhum documento simulado emitido ainda.</p>
+                  <p className="text-xs text-[#64646C]">Nenhum documento simulado emitido ainda.</p>
                 ) : (
                   <div className="space-y-2 text-xs">
                     {fiscal.documentos.map((d) => (
                       <div
                         key={String(d.id)}
-                        className="rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] p-3"
+                        className="rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3"
                       >
                         <div className="flex items-center justify-between">
                           <strong>
@@ -526,7 +526,7 @@ export function MaisClient({
                             texto={String(d.status)}
                           />
                         </div>
-                        <p className="mt-1 text-[#565E66]">{String(d.mensagem_retorno ?? "")}</p>
+                        <p className="mt-1 text-[#64646C]">{String(d.mensagem_retorno ?? "")}</p>
                       </div>
                     ))}
                   </div>
@@ -539,17 +539,17 @@ export function MaisClient({
         {/* SEÇÃO 4: EQUIPE E FILIAIS */}
         {secao === "equipe" && equipe && (
           <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-2xl border border-[#E5E2DB] bg-white p-5">
+            <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
               <h2 className="mb-3 text-base font-bold">Equipe da loja</h2>
               <div className="space-y-2 text-xs">
                 {equipe.membros.map((m) => (
                   <div
                     key={String(m.id)}
-                    className="flex items-center justify-between rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] px-3 py-2.5"
+                    className="flex items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] px-3 py-2.5"
                   >
                     <div>
                       <p className="font-bold">{String(m.nome)}</p>
-                      <p className="text-[#565E66]">{String(m.email)}</p>
+                      <p className="text-[#64646C]">{String(m.email)}</p>
                     </div>
                     <StatusBadge tipo="petroleo" texto={String(m.papel)} />
                   </div>
@@ -581,7 +581,7 @@ export function MaisClient({
                   }
                 }
               }}
-              className="space-y-3 rounded-2xl border border-[#E5E2DB] bg-white p-5"
+              className="space-y-3 rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5"
             >
               <h2 className="text-base font-bold">Convidar pessoa da equipe</h2>
               <input
@@ -589,7 +589,7 @@ export function MaisClient({
                 value={novoNome}
                 onChange={(e) => setNovoNome(e.target.value)}
                 placeholder="Nome completo"
-                className="w-full rounded-xl border border-[#CFCBC1] px-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
               />
               <input
                 required
@@ -597,12 +597,12 @@ export function MaisClient({
                 value={novoEmail}
                 onChange={(e) => setNovoEmail(e.target.value)}
                 placeholder="E-mail individual"
-                className="w-full rounded-xl border border-[#CFCBC1] px-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
               />
               <select
                 value={novoPapel}
                 onChange={(e) => setNovoPapel(e.target.value)}
-                className="w-full rounded-xl border border-[#CFCBC1] bg-white px-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-sm"
               >
                 <option value="vendedor">Vendedor (balcão, reserva e cliente)</option>
                 <option value="caixa">Caixa (cobrança, turno e troca)</option>
@@ -614,11 +614,11 @@ export function MaisClient({
                 value={novaSenha}
                 onChange={(e) => setNovaSenha(e.target.value)}
                 placeholder="Senha inicial (treinamento)"
-                className="w-full rounded-xl border border-[#CFCBC1] px-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
               />
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#0F5C5E] py-3 text-sm font-bold text-white"
+                className="w-full rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white"
               >
                 Enviar convite individual
               </button>
@@ -660,13 +660,13 @@ export function MaisClient({
                   }
                 }
               }}
-              className="space-y-3 rounded-2xl border border-[#E5E2DB] bg-white p-5"
+              className="space-y-3 rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5"
             >
               <h2 className="text-base font-bold">Abrir chamado de suporte</h2>
               <select
                 value={chamadoCat}
                 onChange={(e) => setChamadoCat(e.target.value)}
-                className="w-full rounded-xl border border-[#CFCBC1] bg-white px-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-sm"
               >
                 <option value="caixa_parado">Caixa parado (Prioridade crítica · 15 min)</option>
                 <option value="pagamento_duplicado">Pagamento duplicado (Crítica · 15 min)</option>
@@ -679,7 +679,7 @@ export function MaisClient({
                 value={chamadoTitulo}
                 onChange={(e) => setChamadoTitulo(e.target.value)}
                 placeholder="Resumo do que aconteceu"
-                className="w-full rounded-xl border border-[#CFCBC1] px-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
               />
               <textarea
                 required
@@ -687,20 +687,20 @@ export function MaisClient({
                 value={chamadoDesc}
                 onChange={(e) => setChamadoDesc(e.target.value)}
                 placeholder="Descreva a tela e o passo em que travou..."
-                className="w-full rounded-xl border border-[#CFCBC1] p-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] p-3 text-sm"
               />
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#0F5C5E] py-3 text-sm font-bold text-white"
+                className="w-full rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white"
               >
                 Abrir chamado com protocolo
               </button>
             </form>
 
             <div className="space-y-4">
-              <section className="rounded-2xl border border-[#E5E2DB] bg-white p-5">
+              <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
                 <h2 className="text-base font-bold">Acesso remoto temporário ao suporte</h2>
-                <p className="mt-1 text-xs text-[#565E66]">
+                <p className="mt-1 text-xs text-[#64646C]">
                   Por padrão o suporte não vê vendas nem dados da loja. Você pode autorizar leitura temporária (60 min) e revogar na hora.
                 </p>
                 <button
@@ -723,7 +723,7 @@ export function MaisClient({
                       }
                     }
                   }}
-                  className="mt-3 rounded-xl border border-[#0F5C5E] bg-[#E9F4F4] px-4 py-2.5 text-xs font-bold text-[#0B4749]"
+                  className="mt-3 rounded-xl border border-[#EB5A1E] bg-[#FFF1EB] px-4 py-2.5 text-xs font-bold text-[#D14A13]"
                 >
                   Autorizar leitura por 60 minutos
                 </button>
@@ -732,11 +732,11 @@ export function MaisClient({
                   {ajuda.acessosSuporte.map((a) => (
                     <div
                       key={String(a.id)}
-                      className="flex items-center justify-between rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] p-2.5"
+                      className="flex items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-2.5"
                     >
                       <div>
                         <p className="font-semibold">{String(a.motivo)}</p>
-                        <p className="text-[11px] text-[#565E66]">
+                        <p className="text-[11px] text-[#64646C]">
                           Expira: {formatarDataHoraLocal(String(a.expira_em))}
                         </p>
                       </div>
@@ -762,19 +762,19 @@ export function MaisClient({
                 </div>
               </section>
 
-              <section className="rounded-2xl border border-[#E5E2DB] bg-white p-5">
+              <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
                 <h3 className="mb-2 text-sm font-bold">Chamados recentes</h3>
                 {ajuda.chamados.length === 0 ? (
-                  <p className="text-xs text-[#565E66]">Nenhum chamado aberto.</p>
+                  <p className="text-xs text-[#64646C]">Nenhum chamado aberto.</p>
                 ) : (
                   <div className="space-y-2 text-xs">
                     {ajuda.chamados.map((c) => (
-                      <div key={String(c.id)} className="rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] p-2.5">
+                      <div key={String(c.id)} className="rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-2.5">
                         <div className="flex justify-between">
                           <strong>{String(c.protocolo)} · {String(c.titulo)}</strong>
                           <StatusBadge tipo="aviso" texto={String(c.status)} />
                         </div>
-                        <p className="mt-0.5 text-[#565E66]">{String(c.descricao)}</p>
+                        <p className="mt-0.5 text-[#64646C]">{String(c.descricao)}</p>
                       </div>
                     ))}
                   </div>
@@ -787,13 +787,13 @@ export function MaisClient({
         {/* SEÇÃO 6: CONFIGURAÇÕES E TREINAMENTO */}
         {secao === "configuracoes" && config && (
           <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-2xl border border-[#E5E2DB] bg-white p-5 text-xs">
+            <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5 text-xs">
               <h2 className="text-base font-bold">Assinatura e unidades</h2>
-              <p className="mt-1 text-[#565E66]">
+              <p className="mt-1 text-[#64646C]">
                 A mensalidade do software é administrativa e nunca entra na gaveta ou no caixa da loja.
               </p>
               {config.empresa && (
-                <dl className="mt-3 space-y-1.5 rounded-xl bg-[#F8F7F4] p-3">
+                <dl className="mt-3 space-y-1.5 rounded-xl bg-[#F5F5F6] p-3">
                   <div className="flex justify-between">
                     <dt>Loja</dt>
                     <dd className="font-bold">{String(config.empresa.nome_fantasia)}</dd>
@@ -841,7 +841,7 @@ export function MaisClient({
                 <ShieldAlert className="h-5 w-5" />
                 <h2 className="text-base font-bold">Reiniciar dados de treinamento</h2>
               </div>
-              <p className="mt-1 text-xs text-[#565E66]">
+              <p className="mt-1 text-xs text-[#64646C]">
                 Afeta exclusivamente o ambiente de treinamento. Digite{" "}
                 <strong>LIMPAR TREINAMENTO</strong> para restaurar as peças fictícias iniciais.
               </p>
@@ -849,7 +849,7 @@ export function MaisClient({
                 value={confirmReset}
                 onChange={(e) => setConfirmReset(e.target.value)}
                 placeholder="LIMPAR TREINAMENTO"
-                className="mt-3 w-full rounded-xl border border-[#CFCBC1] px-3 text-sm"
+                className="mt-3 w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
               />
               <button
                 type="button"

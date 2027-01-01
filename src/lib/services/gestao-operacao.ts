@@ -402,6 +402,77 @@ export async function obterPainelHoje(db: VesteDatabase, sessao: ContextoSessao)
       });
     }
 
+    const equipeRes = await tx.query<{ id: string; nome: string; papel: string }>(
+      `SELECT u.id, u.nome, v.papel
+       FROM vinculos_usuario v
+       JOIN usuarios u ON u.id = v.usuario_id
+       WHERE v.ativo = TRUE AND v.papel <> 'suporte'
+       ORDER BY u.nome ASC
+       LIMIT 5`
+    );
+
+    const meiosRes = await tx.query<{ meio: string; total: string }>(
+      `SELECT p.meio, COALESCE(SUM(p.valor_centavos), 0)::text AS total
+       FROM tentativas_pagamento p
+       JOIN vendas v ON v.empresa_id = p.empresa_id AND v.id = p.venda_id
+       WHERE v.status_venda = 'concluida' AND p.status = 'aprovada'
+       GROUP BY p.meio`
+    );
+
+    let totalPix = 0;
+    let totalCartao = 0;
+    let totalDinheiro = 0;
+    let totalOutros = 0;
+    for (const m of meiosRes.rows) {
+      const val = Number(m.total);
+      if (m.meio === "pix_manual" || m.meio === "pix_integrado") totalPix += val;
+      else if (
+        m.meio === "debito_externo" ||
+        m.meio === "credito_externo" ||
+        m.meio === "cartao_integrado"
+      )
+        totalCartao += val;
+      else if (m.meio === "dinheiro") totalDinheiro += val;
+      else totalOutros += val;
+    }
+
+    const dispRes = await tx.query<{ total: string; com_saldo: string }>(
+      `SELECT COUNT(*)::text AS total,
+              COUNT(*) FILTER (WHERE (COALESCE(s.fisica_apta,0) - COALESCE(s.reservada,0) - COALESCE(s.bloqueada,0)) > 0)::text AS com_saldo
+       FROM variantes v
+       LEFT JOIN saldos_estoque s ON s.empresa_id = v.empresa_id AND s.variante_id = v.id AND s.loja_id = $1 AND s.local_id = $2
+       WHERE v.ativa = TRUE AND v.fabricada = TRUE`,
+      [sessao.lojaId, sessao.localPadraoId]
+    );
+    const totalVar = Number(dispRes.rows[0]?.total ?? 0);
+    const comSaldoVar = Number(dispRes.rows[0]?.com_saldo ?? 0);
+    const disponibilidadeGradePct =
+      totalVar > 0 ? Number(((comSaldoVar / totalVar) * 100).toFixed(1)) : 0;
+
+    const reservaDestaqueRes = await tx.query<{
+      id: string;
+      codigo_curto: string;
+      nome_contato: string;
+      observacoes: string | null;
+      validade_em: string;
+    }>(
+      `SELECT id, codigo_curto, nome_contato, observacoes, validade_em
+       FROM reservas
+       WHERE status = 'ativa'
+       ORDER BY validade_em ASC
+       LIMIT 1`
+    );
+
+    const vendasSemanaRes = await tx.query<{ dia: string; total: string }>(
+      `SELECT to_char((concluida_em AT TIME ZONE 'America/Sao_Paulo')::date, 'YYYY-MM-DD') AS dia,
+              COALESCE(SUM(total_centavos), 0)::text AS total
+       FROM vendas
+       WHERE status_venda = 'concluida'
+         AND concluida_em >= NOW() - INTERVAL '10 days'
+       GROUP BY 1
+       ORDER BY 1 ASC`
+    );
+
     return {
       dataReferencia: hoje,
       indicadores: {
@@ -414,7 +485,23 @@ export async function obterPainelHoje(db: VesteDatabase, sessao: ContextoSessao)
         pecasVendidas,
         pecasPorVenda,
         esperadoCaixaCentavos,
+        metaDiariaCentavos: 250000,
+        disponibilidadeGradePct,
+        totalVariantesAtivas: totalVar,
+        variantesDisponiveis: comSaldoVar,
       },
+      equipeResumo: equipeRes.rows,
+      receitaPorMeio: [
+        { nome: "Pix", valorCentavos: totalPix },
+        { nome: "Cartão", valorCentavos: totalCartao },
+        { nome: "Dinheiro", valorCentavos: totalDinheiro },
+        { nome: "Crediário", valorCentavos: totalOutros },
+      ],
+      reservaDestaque: reservaDestaqueRes.rows[0] ?? null,
+      vendasPorDia: vendasSemanaRes.rows.map((r) => ({
+        dia: r.dia,
+        totalCentavos: Number(r.total),
+      })),
       alertas,
       rupturas: rupturas.rows,
     };

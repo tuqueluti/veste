@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F8F7F4;
+  --bg-canvas: #ECECEC;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F1EFEA;
-  --border-soft: #E5E2DB;
-  --border-strong: #CFCBC1;
-  --ink-primary: #1C2024;
-  --ink-secondary: #565E66;
-  --ink-muted: #6C757D;
-  --petrol-700: #0B4749;
-  --petrol-600: #0F5C5E;
-  --petrol-50: #E9F4F4;
+  --bg-subtle: #F5F5F6;
+  --border-soft: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --ink-primary: #0B0B0C;
+  --ink-secondary: #64646C;
+  --ink-muted: #8E8E96;
+  --accent-700: #D14A13;
+  --accent-600: #EB5A1E;
+  --accent-50: #FFF1EB;
   --status-ok-bg: #EAF6EE;
   --status-ok-ink: #166534;
-  --status-warn-bg: #FEF5E7;
-  --status-warn-ink: #92400E;
+  --status-warn-bg: #FFF3E6;
+  --status-warn-ink: #9A3412;
   --status-err-bg: #FDF0EE;
   --status-err-ink: #991B1B;
 }
@@ -40,13 +40,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Foco de teclado altamente visível em todos os controles interativos */
 :focus-visible {
-  outline: 2px solid var(--petrol-600);
+  outline: 2px solid var(--accent-600);
   outline-offset: 2px;
 }
 
-/* Alvos táteis mínimos acessíveis */
 button,
 [role="button"],
 a.btn-touch,
@@ -56,7 +54,6 @@ textarea {
   min-height: 44px;
 }
 
-/* Impressão limpa de etiquetas e comprovantes */
 @media print {
   .no-print {
     display: none !important;

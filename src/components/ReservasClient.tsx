@@ -215,7 +215,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
         <button
           type="button"
           onClick={() => setModalCond(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#0F5C5E] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0B4749]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#EB5A1E] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#D14A13]"
         >
           <Plus className="h-4 w-4" />
           <span>Nova condicional (malinha)</span>
@@ -238,8 +238,8 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
             onClick={() => setAba("reservas")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${
               aba === "reservas"
-                ? "bg-[#0F5C5E] text-white"
-                : "border border-[#E5E2DB] bg-white text-[#3E464D]"
+                ? "bg-[#EB5A1E] text-white"
+                : "border border-[#E4E4E7] bg-white text-[#3E3E44]"
             }`}
           >
             <Bookmark className="h-4 w-4" />
@@ -250,8 +250,8 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
             onClick={() => setAba("condicional")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${
               aba === "condicional"
-                ? "bg-[#0F5C5E] text-white"
-                : "border border-[#E5E2DB] bg-white text-[#3E464D]"
+                ? "bg-[#EB5A1E] text-white"
+                : "border border-[#E4E4E7] bg-white text-[#3E3E44]"
             }`}
           >
             <PackageCheck className="h-4 w-4" />
@@ -260,7 +260,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
         </div>
 
         {carregando ? (
-          <p className="py-10 text-center text-sm text-[#565E66]">Carregando...</p>
+          <p className="py-10 text-center text-sm text-[#64646C]">Carregando...</p>
         ) : aba === "reservas" ? (
           reservas.length === 0 ? (
             <EstadoVazio
@@ -270,11 +270,11 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
           ) : (
             <div className="grid gap-3 md:grid-cols-2">
               {reservas.map((r) => (
-                <article key={r.id} className="rounded-2xl border border-[#E5E2DB] bg-white p-4">
+                <article key={r.id} className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-[#1C2024] px-2 py-0.5 text-xs font-bold text-white">
+                        <span className="rounded-md bg-[#0B0B0C] px-2 py-0.5 text-xs font-bold text-white">
                           {r.codigo_curto}
                         </span>
                         <h2 className="text-sm font-bold">{r.nome_contato}</h2>
@@ -299,13 +299,13 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                           }
                         />
                       </div>
-                      <p className="mt-1 text-xs text-[#565E66]">
+                      <p className="mt-1 text-xs text-[#64646C]">
                         Validade: {formatarDataHoraLocal(r.validade_em)} · Resp.: {r.responsavel_nome}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-3 space-y-1 rounded-xl bg-[#F8F7F4] p-3 text-xs">
+                  <div className="mt-3 space-y-1 rounded-xl bg-[#F5F5F6] p-3 text-xs">
                     {(r.itens ?? []).map((it) => (
                       <div key={it.id} className="flex justify-between">
                         <span>
@@ -323,7 +323,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                       <button
                         type="button"
                         onClick={() => liberarReserva(r.id)}
-                        className="rounded-xl border border-[#CFCBC1] bg-white px-3 py-2 text-xs font-bold text-[#1C2024] hover:bg-[#F1EFEA]"
+                        className="rounded-xl border border-[#D4D4D8] bg-white px-3 py-2 text-xs font-bold text-[#0B0B0C] hover:bg-[#EAEAEF]"
                       >
                         Devolver ao estoque
                       </button>
@@ -337,7 +337,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                           texto: r.textoWhatsapp,
                         })
                       }
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#CFCBC1] bg-white px-3 py-2 text-xs font-semibold"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4D4D8] bg-white px-3 py-2 text-xs font-semibold"
                     >
                       <MessageSquare className="h-3.5 w-3.5" />
                       <span>Texto WhatsApp</span>
@@ -355,11 +355,11 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
         ) : (
           <div className="space-y-3">
             {condicionais.map((c) => (
-              <article key={c.id} className="rounded-2xl border border-[#E5E2DB] bg-white p-4">
+              <article key={c.id} className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md bg-[#0F5C5E] px-2 py-0.5 text-xs font-bold text-white">
+                      <span className="rounded-md bg-[#EB5A1E] px-2 py-0.5 text-xs font-bold text-white">
                         {c.codigo}
                       </span>
                       <h2 className="text-sm font-bold">{c.cliente_nome}</h2>
@@ -368,7 +368,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                         texto={c.atrasada ? "Atrasada" : c.status}
                       />
                     </div>
-                    <p className="mt-0.5 text-xs text-[#565E66]">
+                    <p className="mt-0.5 text-xs text-[#64646C]">
                       Retorno previsto: {formatarDataCurta(c.data_retorno_prevista)} · Vendedora:{" "}
                       {c.vendedor_nome}
                     </p>
@@ -388,7 +388,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                           }
                           setDecisoesAcerto(init);
                         }}
-                        className="rounded-xl bg-[#0F5C5E] px-3.5 py-2 text-xs font-bold text-white"
+                        className="rounded-full bg-[#EB5A1E] px-3.5 py-2 text-xs font-bold text-white"
                       >
                         Acertar condicional
                       </button>
@@ -402,20 +402,20 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                           texto: c.textoWhatsapp,
                         })
                       }
-                      className="rounded-xl border border-[#CFCBC1] bg-white px-3 py-2 text-xs font-semibold"
+                      className="rounded-xl border border-[#D4D4D8] bg-white px-3 py-2 text-xs font-semibold"
                     >
                       Texto WhatsApp
                     </button>
                   </div>
                 </div>
 
-                <div className="mt-3 space-y-1 rounded-xl bg-[#F8F7F4] p-3 text-xs">
+                <div className="mt-3 space-y-1 rounded-xl bg-[#F5F5F6] p-3 text-xs">
                   {(c.itens ?? []).map((it) => (
                     <div key={it.id} className="flex flex-wrap justify-between gap-2">
                       <span>
                         {it.nome} ({it.cor} · {it.tamanho}) — Enviadas: {it.quantidadeEnviada}
                       </span>
-                      <span className="font-semibold text-[#3E464D]">
+                      <span className="font-semibold text-[#3E3E44]">
                         Ficou: {it.quantidadeVendida} · Voltou: {it.quantidadeDevolvida} · Avariada:{" "}
                         {it.quantidadeAvariada} · Pendente: {it.pendente}
                       </span>
@@ -448,7 +448,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                 required
                 value={condClienteId}
                 onChange={(e) => setCondClienteId(e.target.value)}
-                className="w-full rounded-xl border border-[#CFCBC1] bg-white px-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-sm"
               >
                 {clientes.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -463,7 +463,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                 required
                 value={condVarianteId}
                 onChange={(e) => setCondVarianteId(e.target.value)}
-                className="w-full rounded-xl border border-[#CFCBC1] bg-white px-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-sm"
               >
                 {catalogo.map((v) => (
                   <option key={v.varianteId} value={v.varianteId}>
@@ -480,7 +480,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                   min={1}
                   value={condQtd}
                   onChange={(e) => setCondQtd(Math.max(1, Number(e.target.value)))}
-                  className="w-full rounded-xl border border-[#CFCBC1] px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
               <div>
@@ -490,13 +490,13 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                   required
                   value={condDataRetorno}
                   onChange={(e) => setCondDataRetorno(e.target.value)}
-                  className="w-full rounded-xl border border-[#CFCBC1] px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#0F5C5E] py-3 text-sm font-bold text-white"
+              className="w-full rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white"
             >
               Emitir termo e transferir para &quot;Com cliente&quot;
             </button>
@@ -528,7 +528,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
               .map((it) => {
                 const d = decisoesAcerto[it.id] ?? { vendida: 0, devolvida: 0, avariada: 0 };
                 return (
-                  <div key={it.id} className="rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] p-3 text-xs">
+                  <div key={it.id} className="rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3 text-xs">
                     <p className="font-bold">
                       {it.nome} ({it.cor} · {it.tamanho}) — {it.pendente} pendente(s)
                     </p>
@@ -546,7 +546,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                               [it.id]: { ...d, vendida: Number(e.target.value) },
                             }))
                           }
-                          className="w-full rounded-lg border border-[#CFCBC1] bg-white px-2 text-sm"
+                          className="w-full rounded-lg border border-[#D4D4D8] bg-white px-2 text-sm"
                         />
                       </div>
                       <div>
@@ -562,7 +562,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                               [it.id]: { ...d, devolvida: Number(e.target.value) },
                             }))
                           }
-                          className="w-full rounded-lg border border-[#CFCBC1] bg-white px-2 text-sm"
+                          className="w-full rounded-lg border border-[#D4D4D8] bg-white px-2 text-sm"
                         />
                       </div>
                       <div>
@@ -578,7 +578,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                               [it.id]: { ...d, avariada: Number(e.target.value) },
                             }))
                           }
-                          className="w-full rounded-lg border border-[#CFCBC1] bg-white px-2 text-sm"
+                          className="w-full rounded-lg border border-[#D4D4D8] bg-white px-2 text-sm"
                         />
                       </div>
                     </div>
@@ -587,7 +587,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
               })}
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#0F5C5E] py-3 text-sm font-bold text-white"
+              className="w-full rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white"
             >
               Confirmar acerto
             </button>
@@ -609,7 +609,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="text-xs text-[#565E66]">
+            <p className="text-xs text-[#64646C]">
               O Veste não envia mensagens sozinho. Copie o texto abaixo para falar com{" "}
               <strong>{whatsappPrevia.nome}</strong> ({whatsappPrevia.telefone ?? "sem telefone"}).
             </p>
@@ -617,7 +617,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
               readOnly
               rows={4}
               value={whatsappPrevia.texto}
-              className="w-full rounded-xl border border-[#CFCBC1] bg-[#F8F7F4] p-3 text-xs"
+              className="w-full rounded-xl border border-[#D4D4D8] bg-[#F5F5F6] p-3 text-xs"
             />
             <button
               type="button"
@@ -626,7 +626,7 @@ export function ReservasClient({ sessao }: { sessao: ContextoSessao }) {
                 setFeedback({ tipo: "ok", titulo: "Mensagem copiada para a área de transferência." });
                 setWhatsappPrevia(null);
               }}
-              className="w-full rounded-xl bg-[#0F5C5E] py-3 text-sm font-bold text-white"
+              className="w-full rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white"
             >
               Copiar mensagem
             </button>

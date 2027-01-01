@@ -18,13 +18,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0F5C5E",
+  themeColor: "#EB5A1E",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={jakarta.variable}>
-      <body className="min-h-screen bg-[#F8F7F4] text-[#1C2024] antialiased">
+      <body className="min-h-screen bg-[#ECECEC] text-[#0B0B0C] antialiased">
         {children}
       </body>
     </html>

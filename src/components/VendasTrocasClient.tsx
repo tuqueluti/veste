@@ -250,25 +250,25 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
           className="flex gap-2"
         >
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#565E66]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64646C]" />
             <input
               type="search"
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar por número da venda ou nome da cliente..."
-              className="w-full rounded-xl border border-[#CFCBC1] bg-white pl-10 pr-4 text-sm"
+              className="w-full rounded-xl border border-[#D4D4D8] bg-white pl-10 pr-4 text-sm"
             />
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-[#1C2024] px-4 text-sm font-semibold text-white"
+            className="rounded-full bg-[#0B0B0C] px-4 text-sm font-semibold text-white"
           >
             Buscar
           </button>
         </form>
 
         {carregando ? (
-          <p className="py-10 text-center text-sm text-[#565E66]">Carregando vendas...</p>
+          <p className="py-10 text-center text-sm text-[#64646C]">Carregando vendas...</p>
         ) : vendas.length === 0 ? (
           <EstadoVazio
             titulo="Nenhuma venda registrada ainda"
@@ -279,7 +279,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
             {vendas.map((v) => (
               <article
                 key={v.id}
-                className="rounded-2xl border border-[#E5E2DB] bg-white p-4"
+                className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -298,13 +298,13 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                         texto={`Fiscal: ${v.status_fiscal}`}
                       />
                     </div>
-                    <p className="mt-1 text-xs text-[#565E66]">
+                    <p className="mt-1 text-xs text-[#64646C]">
                       {formatarDataHoraLocal(v.criado_em)} · Atendimento: {v.vendedor_nome}
                       {v.cliente_nome ? ` · Cliente: ${v.cliente_nome}` : ""}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="tabular-nums text-lg font-bold text-[#0F5C5E]">
+                    <p className="tabular-nums text-lg font-bold text-[#EB5A1E]">
                       {formatarReais(Number(v.total_centavos))}
                     </p>
                     {Number(v.desconto_total_centavos) > 0 && (
@@ -317,14 +317,14 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
 
                 {/* Itens da venda */}
                 {v.itens && v.itens.length > 0 && (
-                  <div className="mt-3 divide-y divide-[#F1EFEA] rounded-xl border border-[#F1EFEA] bg-[#F8F7F4] px-3">
+                  <div className="mt-3 divide-y divide-[#EAEAEF] rounded-xl border border-[#EAEAEF] bg-[#F5F5F6] px-3">
                     {v.itens.map((it) => (
                       <div key={it.id} className="flex flex-wrap items-center justify-between py-2 text-xs">
                         <div>
                           <span className="font-semibold">
                             {it.quantidade}x {it.nome}
                           </span>{" "}
-                          <span className="text-[#565E66]">
+                          <span className="text-[#64646C]">
                             ({it.cor} · Tam {it.tamanho})
                           </span>
                           {it.quantidadeDevolvida > 0 && (
@@ -346,7 +346,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                     <button
                       type="button"
                       onClick={() => abrirModalTroca(v)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F5C5E] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0B4749]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#EB5A1E] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#D14A13]"
                     >
                       <ArrowLeftRight className="h-3.5 w-3.5" />
                       <span>Trocar ou devolver</span>
@@ -355,7 +355,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                   <button
                     type="button"
                     onClick={() => reimprimir(v.id, false)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#CFCBC1] bg-white px-3 py-2 text-xs font-semibold hover:bg-[#F1EFEA]"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4D4D8] bg-white px-3 py-2 text-xs font-semibold hover:bg-[#EAEAEF]"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     <span>2ª via</span>
@@ -363,7 +363,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                   <button
                     type="button"
                     onClick={() => reimprimir(v.id, true)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#CFCBC1] bg-white px-3 py-2 text-xs font-semibold hover:bg-[#F1EFEA]"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4D4D8] bg-white px-3 py-2 text-xs font-semibold hover:bg-[#EAEAEF]"
                   >
                     <Gift className="h-3.5 w-3.5" />
                     <span>Cupom presente</span>
@@ -394,12 +394,12 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
         >
           <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white">
-            <div className="flex items-center justify-between border-b border-[#E5E2DB] px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[#E4E4E7] px-5 py-3.5">
               <div>
                 <h3 className="text-base font-bold">
                   Troca / Devolução · Venda #{vendaTroca.numero_sequencial}
                 </h3>
-                <p className="text-xs text-[#565E66]">
+                <p className="text-xs text-[#64646C]">
                   Crédito calculado pelo valor líquido realmente pago (após descontos).
                 </p>
               </div>
@@ -410,23 +410,23 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
 
             <div className="grid flex-1 gap-4 overflow-y-auto p-5 lg:grid-cols-2">
               {/* Lista 1: O que voltou */}
-              <div className="space-y-3 rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] p-4">
-                <h4 className="text-sm font-bold text-[#1C2024]">1. O que voltou</h4>
+              <div className="space-y-3 rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-4">
+                <h4 className="text-sm font-bold text-[#0B0B0C]">1. O que voltou</h4>
                 <div className="space-y-2">
                   {(vendaTroca.itens ?? []).map((it) => {
                     const saldoDev = it.quantidade - it.quantidadeDevolvida;
                     const jaAdicionado = retornosSel.find((r) => r.vendaItemId === it.id);
                     return (
-                      <div key={it.id} className="rounded-xl border border-[#E5E2DB] bg-white p-3 text-xs">
+                      <div key={it.id} className="rounded-xl border border-[#E4E4E7] bg-white p-3 text-xs">
                         <div className="flex items-center justify-between">
                           <p className="font-bold">
                             {it.nome} ({it.cor} · {it.tamanho})
                           </p>
-                          <span className="tabular-nums font-semibold text-[#0F5C5E]">
+                          <span className="tabular-nums font-semibold text-[#EB5A1E]">
                             {formatarReais(it.valorUnitarioLiquidoCentavos)}/un
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[#565E66]">
+                        <p className="mt-0.5 text-[#64646C]">
                           Ainda devolvível: {saldoDev} de {it.quantidade}
                         </p>
                         {saldoDev > 0 && (
@@ -449,7 +449,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                                   },
                                 ])
                               }
-                              className="min-h-[34px] rounded-lg border border-[#0F5C5E] bg-[#E9F4F4] px-2.5 text-xs font-bold text-[#0B4749] disabled:opacity-40"
+                              className="min-h-[34px] rounded-lg border border-[#EB5A1E] bg-[#FFF1EB] px-2.5 text-xs font-bold text-[#D14A13] disabled:opacity-40"
                             >
                               + Voltar íntegra
                             </button>
@@ -483,7 +483,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                 </div>
 
                 {retornosSel.length > 0 && (
-                  <div className="space-y-1.5 border-t border-[#E5E2DB] pt-2">
+                  <div className="space-y-1.5 border-t border-[#E4E4E7] pt-2">
                     <p className="text-xs font-bold">Selecionadas para retorno:</p>
                     {retornosSel.map((r) => (
                       <div
@@ -517,13 +517,13 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
               </div>
 
               {/* Lista 2: O que a cliente vai levar */}
-              <div className="space-y-3 rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] p-4">
-                <h4 className="text-sm font-bold text-[#1C2024]">2. O que a cliente vai levar</h4>
+              <div className="space-y-3 rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-4">
+                <h4 className="text-sm font-bold text-[#0B0B0C]">2. O que a cliente vai levar</h4>
                 <input
                   value={buscaNovaPeca}
                   onChange={(e) => setBuscaNovaPeca(e.target.value)}
                   placeholder="Buscar nova peça ou tamanho (ex.: blusa G, saia)..."
-                  className="w-full rounded-xl border border-[#CFCBC1] bg-white px-3 text-xs"
+                  className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-xs"
                 />
                 <div className="max-h-44 space-y-1.5 overflow-y-auto">
                   {catalogo
@@ -539,13 +539,13 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                     .map((c) => (
                       <div
                         key={c.varianteId}
-                        className="flex items-center justify-between rounded-lg border border-[#E5E2DB] bg-white px-3 py-2 text-xs"
+                        className="flex items-center justify-between rounded-lg border border-[#E4E4E7] bg-white px-3 py-2 text-xs"
                       >
                         <div className="min-w-0">
                           <p className="truncate font-semibold">
                             {c.modeloNome} · {c.corNome} · Tam {c.tamanho}
                           </p>
-                          <p className="tabular-nums text-[#565E66]">
+                          <p className="tabular-nums text-[#64646C]">
                             {formatarReais(c.precoCentavos)} ({c.disponivel} livre)
                           </p>
                         </div>
@@ -564,7 +564,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                               },
                             ])
                           }
-                          className="min-h-[34px] rounded-lg bg-[#1C2024] px-2.5 text-xs font-bold text-white"
+                          className="min-h-[34px] rounded-lg bg-[#0B0B0C] px-2.5 text-xs font-bold text-white"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
@@ -573,7 +573,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                 </div>
 
                 {saidasSel.length > 0 && (
-                  <div className="space-y-1.5 border-t border-[#E5E2DB] pt-2">
+                  <div className="space-y-1.5 border-t border-[#E4E4E7] pt-2">
                     <p className="text-xs font-bold">Peças escolhidas:</p>
                     {saidasSel.map((s, idx) => (
                       <div
@@ -602,12 +602,12 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                   </div>
                 )}
 
-                <div className="space-y-2 border-t border-[#E5E2DB] pt-2">
+                <div className="space-y-2 border-t border-[#E4E4E7] pt-2">
                   <input
                     value={motivoTroca}
                     onChange={(e) => setMotivoTroca(e.target.value)}
                     placeholder="Motivo da troca"
-                    className="w-full rounded-xl border border-[#CFCBC1] bg-white px-3 text-xs"
+                    className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-xs"
                   />
                   {diferenca > 0 && (
                     <select
@@ -615,7 +615,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                       onChange={(e) =>
                         setMeioDif(e.target.value as "pix_manual" | "dinheiro" | "debito_externo")
                       }
-                      className="w-full rounded-xl border border-[#CFCBC1] bg-white px-3 text-xs"
+                      className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-xs"
                     >
                       <option value="pix_manual">Receber diferença via Pix manual</option>
                       <option value="dinheiro">Receber diferença em Dinheiro</option>
@@ -630,7 +630,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                           e.target.value as "credito_loja" | "reembolso_dinheiro"
                         )
                       }
-                      className="w-full rounded-xl border border-[#CFCBC1] bg-white px-3 text-xs"
+                      className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-xs"
                     >
                       <option value="credito_loja">Gerar crédito em loja (vale)</option>
                       <option value="reembolso_dinheiro">Reembolsar em dinheiro pela gaveta</option>
@@ -641,8 +641,8 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
             </div>
 
             {/* Rodapé com exatamente UM resultado principal */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E2DB] bg-white px-5 py-4">
-              <div className="text-xs text-[#565E66]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E4E7] bg-white px-5 py-4">
+              <div className="text-xs text-[#64646C]">
                 Crédito retorno: <strong className="tabular-nums">{formatarReais(totalRetornado)}</strong> ·
                 Novas peças: <strong className="tabular-nums">{formatarReais(totalNovo)}</strong>
               </div>
@@ -650,7 +650,7 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                 type="button"
                 disabled={retornosSel.length === 0}
                 onClick={confirmarTroca}
-                className="tabular-nums rounded-xl bg-[#0F5C5E] px-6 py-3 text-sm font-bold text-white hover:bg-[#0B4749] disabled:opacity-40"
+                className="tabular-nums rounded-full bg-[#EB5A1E] px-6 py-3 text-sm font-bold text-white hover:bg-[#D14A13] disabled:opacity-40"
               >
                 {textoAcaoRodape}
               </button>
@@ -674,13 +674,13 @@ export function VendasTrocasClient({ sessao }: { sessao: ContextoSessao }) {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <pre className="overflow-x-auto rounded-xl border border-[#E5E2DB] bg-[#F8F7F4] p-3 font-mono text-[11px]">
+            <pre className="overflow-x-auto rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3 font-mono text-[11px]">
               {comprovanteTexto}
             </pre>
             <button
               type="button"
               onClick={() => window.print()}
-              className="mt-3 w-full rounded-xl bg-[#0F5C5E] py-3 text-sm font-bold text-white"
+              className="mt-3 w-full rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white"
             >
               Imprimir
             </button>

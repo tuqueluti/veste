@@ -42,3 +42,7 @@ Registro vivo das decisões técnicas adotadas durante a construção do **Veste
 - Instantes (`criado_em`, `atualizado_em`, `pago_em`, `fechado_em`) são armazenados em UTC (`TIMESTAMPTZ`) e formatados para `America/Sao_Paulo` (`DD/MM/AAAA HH:mm`) na apresentação.
 - Datas de vencimento e competência (`vencimento`, `data_referencia`) são armazenadas como `DATE` local (`YYYY-MM-DD`).
 - Códigos internos e de barras (GTIN / EAN / Code 128) são armazenados como `TEXT` para preservar zeros à esquerda (`0078912345601`).
+
+## ADR-007 • Direção visual Bento Editorial (Referência aprovada pelo responsável)
+- **Paleta:** fundo `#ECECEC`, cartões brancos `#FFFFFF` (`rounded-[24px]`–`rounded-[28px]`), sub-cartões `#F5F5F6`, tinta/acento escuro `#0B0B0C` e cor assinatura laranja vermilion `#EB5A1E` (hover `#D14A13`).
+- **Componentes:** botões pill (`rounded-full`) com alvos mínimos de 44 px, sidebar flutuante em cartão branco no desktop e painel **Hoje** em Bento Grid com medidor semicircular segmentado (14 blocos), gráfico de barras verticais com marcador do dia, dial circular escuro (`#0B0B0C`) com arco laranja, card laranja de ação prioritária e gráfico comparativo por meio de pagamento.

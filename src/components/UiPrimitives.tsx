@@ -11,16 +11,16 @@ export function StatusBadge({
   texto: string;
 }) {
   const estilos = {
-    ok: "bg-[#EAF6EE] text-[#166534] border-[#BBE5C8]",
-    aviso: "bg-[#FEF5E7] text-[#92400E] border-[#F6D6A4]",
+    ok: "bg-[#EAF6EE] text-[#166534] border-[#C6EBD1]",
+    aviso: "bg-[#FFF1EB] text-[#B84312] border-[#FAD0BE]",
     erro: "bg-[#FDF0EE] text-[#991B1B] border-[#F3C2BC]",
-    neutro: "bg-[#F1EFEA] text-[#454D54] border-[#DDD9D0]",
-    petroleo: "bg-[#E9F4F4] text-[#0B4749] border-[#B8DADB]",
+    neutro: "bg-[#F3F3F5] text-[#45454C] border-[#E4E4E7]",
+    petroleo: "bg-[#0B0B0C] text-white border-[#0B0B0C]",
   }[tipo];
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-tight ${estilos}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-semibold leading-tight ${estilos}`}
     >
       {texto}
     </span>
@@ -42,7 +42,7 @@ export function BannerFeedback({
 }) {
   const cfg = {
     ok: {
-      box: "bg-[#EAF6EE] border-[#BBE5C8] text-[#166534]",
+      box: "bg-[#EAF6EE] border-[#C6EBD1] text-[#166534]",
       Icon: CheckCircle2,
     },
     erro: {
@@ -50,11 +50,11 @@ export function BannerFeedback({
       Icon: AlertCircle,
     },
     aviso: {
-      box: "bg-[#FEF5E7] border-[#F6D6A4] text-[#92400E]",
+      box: "bg-[#FFF1EB] border-[#FAD0BE] text-[#9A3412]",
       Icon: AlertTriangle,
     },
     info: {
-      box: "bg-[#E9F4F4] border-[#B8DADB] text-[#0B4749]",
+      box: "bg-white border-[#E4E4E7] text-[#0B0B0C]",
       Icon: Info,
     },
   }[tipo];
@@ -64,7 +64,7 @@ export function BannerFeedback({
   return (
     <div
       role={tipo === "erro" ? "alert" : "status"}
-      className={`flex flex-wrap items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${cfg.box}`}
+      className={`flex flex-wrap items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${cfg.box}`}
     >
       <div className="flex items-start gap-2.5">
         <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -79,7 +79,7 @@ export function BannerFeedback({
           <button
             type="button"
             onClick={onFechar}
-            className="min-h-[36px] rounded-lg px-2.5 text-xs font-semibold underline hover:opacity-80"
+            className="min-h-[36px] rounded-full px-3 text-xs font-semibold underline hover:opacity-80"
           >
             Fechar
           </button>
@@ -99,9 +99,9 @@ export function EstadoVazio({
   acao?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D6D2C9] bg-white px-6 py-12 text-center">
-      <p className="text-base font-semibold text-[#1C2024]">{titulo}</p>
-      <p className="mt-1 max-w-md text-sm text-[#565E66]">{descricao}</p>
+    <div className="flex flex-col items-center justify-center rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+      <p className="text-base font-semibold text-[#0B0B0C]">{titulo}</p>
+      <p className="mt-1 max-w-md text-sm text-[#64646C]">{descricao}</p>
       {acao && <div className="mt-4">{acao}</div>}
     </div>
   );
