@@ -12,11 +12,11 @@ export function StatusBadge({
   texto: string;
 }) {
   const estilos = {
-    ok: "bg-[#EAF6EE] text-[#166534] border-[#C6EBD1]",
-    aviso: "bg-[#FFF1EB] text-[#B84312] border-[#FAD0BE]",
-    erro: "bg-[#FDF0EE] text-[#991B1B] border-[#F3C2BC]",
-    neutro: "bg-[#F3F3F5] text-[#45454C] border-[#E4E4E7]",
-    petroleo: "bg-[#0B0B0C] text-white border-[#0B0B0C]",
+    ok: "bg-[#EAF4EE] text-[#1E5236] border-[#C5E0CE]",
+    aviso: "bg-[#F4EBE2] text-[#723A23] border-[#D8B8AE]",
+    erro: "bg-[#FBECE9] text-[#8C2D23] border-[#E4B8B2]",
+    neutro: "bg-[#EFE7DD] text-[#3B2D28] border-[#E2D7CA]",
+    petroleo: "bg-[#231815] text-[#F5EFE8] border-[#231815]",
   }[tipo];
 
   return (
@@ -43,19 +43,19 @@ export function BannerFeedback({
 }) {
   const cfg = {
     ok: {
-      box: "bg-[#EAF6EE] border-[#C6EBD1] text-[#166534]",
+      box: "bg-[#EAF4EE] border-[#C5E0CE] text-[#1E5236]",
       Icon: CheckCircle2,
     },
     erro: {
-      box: "bg-[#FDF0EE] border-[#F3C2BC] text-[#991B1B]",
+      box: "bg-[#FBECE9] border-[#E4B8B2] text-[#8C2D23]",
       Icon: AlertCircle,
     },
     aviso: {
-      box: "bg-[#FFF1EB] border-[#FAD0BE] text-[#9A3412]",
+      box: "bg-[#F4EBE2] border-[#D8B8AE] text-[#723A23]",
       Icon: AlertTriangle,
     },
     info: {
-      box: "bg-white border-[#E4E4E7] text-[#0B0B0C]",
+      box: "bg-[#FCF9F5] border-[#E2D7CA] text-[#231815]",
       Icon: Info,
     },
   }[tipo];
@@ -65,7 +65,7 @@ export function BannerFeedback({
   return (
     <div
       role={tipo === "erro" ? "alert" : "status"}
-      className={`flex flex-wrap items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${cfg.box}`}
+      className={`flex flex-wrap items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-[0_1px_2px_rgba(35,24,21,0.03)] ${cfg.box}`}
     >
       <div className="flex items-start gap-2.5">
         {tipo === "ok" ? (
@@ -104,9 +104,9 @@ export function EstadoVazio({
   acao?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-      <p className="text-base font-semibold text-[#0B0B0C]">{titulo}</p>
-      <p className="mt-1 max-w-md text-sm text-[#64646C]">{descricao}</p>
+    <div className="flex flex-col items-center justify-center rounded-[24px] border border-[#E2D7CA] bg-[#FCF9F5] px-6 py-12 text-center shadow-[0_1px_3px_rgba(35,24,21,0.04)]">
+      <p className="font-display text-lg font-medium text-[#231815]">{titulo}</p>
+      <p className="mt-1 max-w-md text-sm text-[#6B5B53]">{descricao}</p>
       {acao && <div className="mt-4">{acao}</div>}
     </div>
   );

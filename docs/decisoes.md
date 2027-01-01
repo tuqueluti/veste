@@ -43,8 +43,14 @@ Registro vivo das decisões técnicas adotadas durante a construção do **Veste
 - Datas de vencimento e competência (`vencimento`, `data_referencia`) são armazenadas como `DATE` local (`YYYY-MM-DD`).
 - Códigos internos e de barras (GTIN / EAN / Code 128) são armazenados como `TEXT` para preservar zeros à esquerda (`0078912345601`).
 
-## ADR-007 • Direção visual Bento Laranja Animado + Barra Lateral de Ativos + 10 Microinterações
-- **Paleta:** canvas claro neutro (`#ECECEC`), cartões Bento brancos (`#FFFFFF`, `rounded-[24px]`–`rounded-[28px]`), sub-cards `#F5F5F6`, preto profundo (`#0B0B0C`) e laranja vermilion (`#EB5A1E` / `#D14A13`). Alternância opcional para modo escuro expansivo (`html.dark`) via View Transitions API (`clip-path: circle(...)`) a partir do clique do botão, preservando `.keep-light` em etiquetas Code 128 e comprovantes térmicos.
-- **Tipografia:** `Plus Jakarta Sans` (`tabular-nums` para valores, grades, indicadores e troco).
-- **Navegação e Ativos:** barra lateral esquerda fixa/flutuante em desktop (`236px`) reunindo módulos de operação e a seção dedicada **Ativos da Loja** (`Catálogo & Fotos`, `Etiquetas Code 128`, `Malinha & Provador`, `Gaveta & Turnos`, `Exportar CSV`) com ícones micro-animados em GPU (`transform`/`opacity`, protegidos por `@media (hover: hover) and (pointer: fine)` e `@media (prefers-reduced-motion: reduce)`), mantendo navegação inferior no celular.
-- **Microinterações (`src/components/VesteMotion.tsx`):** modo escuro que espalha, odômetro numérico (`RollingNumber`), texto decifrado (`ScrambleText`), arrastar que levanta (`DraggablePriorityList`), fotos em leque (`AvatarFan`), pilha de notificações expansível (`NotificationStack`), arrastar pro lado (`SwipeActionRow`), certinho SVG animado (`AnimatedCheckSvg`), carrossel com profundidade (`DepthPieceCarousel`) e apagar que fecha (`grid-template-rows: 1fr -> 0fr`).
+## ADR-007 • Identidade Visual Oficial Bella Veste — Moda Feminina & Masculina (Manual Edição 2026)
+- **Paleta oficial (Prancha 09 — proporção 55% / 25% / 15% / 5%):**
+  - *Marfim Atelier* (`#F5EFE8`) e papel algodão (`#FCF9F5`) como base nobre principal;
+  - *Espresso Couture* (`#231815`) e *Obsidiana Noir* (`#111010`) como âncoras institucionais AAA;
+  - *Greige Milano* (`#C9BEB2` / `#E2D7CA`) como ponte neutra entre a moda feminina e a masculina;
+  - *Champagne Sutil* (`#B89768`) restrito a filetes, ícones sobre fundo escuro, hot-stamping e detalhes (respeitando a Regra 03 de contraste AA — nunca aplicado como texto pequeno sobre fundo claro);
+  - *Conhaque Sela* (`#8C4A2F` / `#723A23`) e *Blush Veludo* (`#D8B8AE`) como acentos quentes acionáveis.
+- **Modo escuro expansivo (`html.dark`):** alterna entre *Marfim Atelier* e *Espresso Couture / Obsidiana Noir* com onda circular via View Transitions API, preservando `.keep-light` em hangtags Code 128 e comprovantes térmicos.
+- **Tipografia oficial (Prancha 10):** `Bodoni Moda` (`--font-display`, títulos e assinatura editorial *"Estilo, conforto e elegância"*), `Jost` (`--font-arch`, kickers e menus em caixa alta espaçada) e `Lato` (`--font-sans`, balcão PDV, fichas e valores `tabular-nums`).
+- **Logos e materialidade (Pranchas 05–13):** vetores oficiais em curvas matemáticas em `public/marca/` (monograma entrelaçado **BV** sem contornos simulados, wordmark **BELLA VESTE**, assinatura horizontal, selo circular e padrão *Risca Atelier*), favicon oficial `src/app/icon.svg` e hangtag Code 128 com monograma **BV**.
+- **Navegação e microinterações (`src/components/VesteMotion.tsx`):** barra lateral esquerda com módulos de operação e seção **Ativos da Loja**, ícones animados em GPU (`prefers-reduced-motion: reduce`) e as 10 transições interativas do dashboard e da sacola.

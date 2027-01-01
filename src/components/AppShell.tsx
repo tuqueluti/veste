@@ -41,16 +41,16 @@ const ITENS_NAVEGACAO = [
 const ATIVOS_LATERAIS = [
   {
     href: "/estoque",
-    label: "Catálogo & Fotos",
-    tag: "Grade",
+    label: "Catálogo & Grade",
+    tag: "F/M",
     icon: Layers,
     anim: "veste-anim-bob",
     download: false,
   },
   {
     href: "/estoque",
-    label: "Etiquetas Code 128",
-    tag: "SVG",
+    label: "Hangtag Code 128",
+    tag: "BV",
     icon: Barcode,
     anim: "veste-anim-swing",
     download: false,
@@ -129,20 +129,20 @@ export function AppShell({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#ECECEC] text-[#0B0B0C]">
-      {/* Faixa permanente de ambiente não-produtivo */}
+    <div className="flex min-h-screen flex-col bg-[#F5EFE8] text-[#231815]">
+      {/* Faixa permanente de ambiente não-produtivo em Espresso Couture + Champagne Sutil */}
       {sessao.empresaAmbiente !== "producao" && (
         <div
-          className="no-print flex flex-wrap items-center justify-center gap-2 bg-[#0B0B0C] px-3 py-1.5 text-center text-xs font-semibold text-white"
+          className="no-print flex flex-wrap items-center justify-center gap-2 bg-[#231815] px-3 py-1.5 text-center text-[11px] font-medium text-[#F5EFE8]"
           role="note"
         >
-          <FlaskConical className="h-3.5 w-3.5 text-[#EB5A1E]" aria-hidden="true" />
-          <span>
+          <FlaskConical className="h-3.5 w-3.5 text-[#B89768]" aria-hidden="true" />
+          <span className="font-arch tracking-[0.12em]">
             {sessao.empresaAmbiente === "treinamento"
               ? "AMBIENTE DE TREINAMENTO • PEÇAS FICTÍCIAS • SEM VALOR FISCAL"
               : "AMBIENTE DE HOMOLOGAÇÃO FISCAL • SEM VALOR FISCAL"}
           </span>
-          <span className="hidden text-[#A1A1AA] sm:inline">
+          <span className="hidden text-[#C9BEB2] sm:inline">
             — {sessao.empresaNome} ({sessao.lojaNome})
           </span>
         </div>
@@ -151,7 +151,7 @@ export function AppShell({
       {offline && (
         <div
           role="alert"
-          className="no-print flex items-center justify-center gap-2 bg-[#991B1B] px-4 py-2 text-xs font-semibold text-white"
+          className="no-print flex items-center justify-center gap-2 bg-[#8C2D23] px-4 py-2 text-xs font-semibold text-white"
         >
           <WifiOff className="h-4 w-4" aria-hidden="true" />
           <span>
@@ -162,43 +162,57 @@ export function AppShell({
 
       <div className="flex min-w-0 flex-1">
         {/* ====================================================================
-            BARRA LATERAL ESQUERDA DE NAVEGAÇÃO E ATIVOS (Desktop >= lg)
+            BARRA LATERAL ESQUERDA DE NAVEGAÇÃO E ATIVOS — BELLA VESTE
             ==================================================================== */}
         <aside
           aria-label="Barra lateral de navegação e ativos"
-          className="no-print hidden w-[236px] shrink-0 flex-col p-3 pr-0 lg:flex"
+          className="no-print hidden w-[238px] shrink-0 flex-col p-3 pr-0 lg:flex"
         >
-          <div className="sticky top-3 flex h-[calc(100vh-44px)] flex-col justify-between overflow-y-auto rounded-[26px] border border-[#E4E4E7] bg-white p-3 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+          <div className="sticky top-3 flex h-[calc(100vh-44px)] flex-col justify-between overflow-y-auto rounded-[26px] border border-[#E2D7CA] bg-[#FCF9F5] p-3 shadow-[0_2px_10px_rgba(35,24,21,0.04)]">
             <div className="space-y-2.5">
-              {/* Identidade Veste */}
+              {/* Identidade oficial Bella Veste (Monograma BV + Wordmark Bodoni) */}
               <Link
                 href={sessao.papel === "suporte" ? "/suporte" : "/hoje"}
-                className="veste-icon-trigger flex items-center gap-2.5 rounded-2xl p-0.5"
+                className="veste-icon-trigger flex items-center gap-2.5 rounded-2xl border border-[#E2D7CA]/80 bg-[#F5EFE8] p-2"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EB5A1E] text-white shadow-[0_4px_14px_rgba(235,90,30,0.3)]">
-                  <Shirt className="veste-anim-swing h-4 w-4" aria-hidden="true" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#231815] p-1.5">
+                  <img
+                    src="/marca/bella-veste-monograma-bv-champagne.svg"
+                    alt="Monograma BV"
+                    className="veste-anim-swing h-full w-full object-contain"
+                  />
                 </span>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-bold leading-none tracking-tight text-[#0B0B0C]">
-                    Veste
-                  </p>
-                  <p className="mt-0.5 truncate text-[10px] font-medium text-[#64646C]">
-                    {sessao.terminalNome}
+                <div className="min-w-0 flex-1">
+                  <img
+                    src="/marca/bella-veste-wordmark-ui-espresso.svg"
+                    alt="Bella Veste"
+                    className="bv-only-light h-[14px] w-auto max-w-full object-contain object-left"
+                  />
+                  <img
+                    src="/marca/bella-veste-wordmark-ui-marfim.svg"
+                    alt="Bella Veste"
+                    className="bv-only-dark h-[14px] w-auto max-w-full object-contain object-left"
+                  />
+                  <p className="font-arch mt-1 truncate text-[8px] uppercase tracking-[0.12em] text-[#6B5B53]">
+                    Feminina &amp; Masculina
                   </p>
                 </div>
               </Link>
 
               {/* Navegação principal com ícones animados */}
               <nav aria-label="Navegação principal" className="space-y-0.5">
-                <p className="px-2.5 text-[10px] font-bold uppercase tracking-wider text-[#8E8E96]">
+                <p className="font-arch px-2.5 text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8A7A70]">
                   Operação
                 </p>
                 {sessao.papel === "suporte" ? (
                   <Link
                     href="/suporte"
-                    className="veste-press veste-icon-trigger flex min-h-[34px] items-center gap-2.5 rounded-full bg-[#0B0B0C] px-3 py-1.5 text-xs font-semibold text-white"
+                    className="veste-press veste-icon-trigger flex min-h-[34px] items-center gap-2.5 rounded-full bg-[#231815] px-3 py-1.5 text-xs font-semibold text-[#F5EFE8]"
                   >
-                    <ShieldAlert className="veste-anim-swing h-4 w-4 text-[#EB5A1E]" aria-hidden="true" />
+                    <ShieldAlert
+                      className="veste-anim-swing h-4 w-4 text-[#B89768]"
+                      aria-hidden="true"
+                    />
                     <span>Painel de Suporte</span>
                   </Link>
                 ) : (
@@ -225,14 +239,14 @@ export function AppShell({
                         aria-current={ativo ? "page" : undefined}
                         className={`veste-press veste-icon-trigger flex min-h-[34px] items-center justify-between rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                           ativo
-                            ? "bg-[#0B0B0C] text-white shadow-[0_4px_12px_rgba(11,11,12,0.16)]"
-                            : "text-[#3E3E44] hover:bg-[#F5F5F6] hover:text-[#0B0B0C]"
+                            ? "bg-[#231815] text-[#F5EFE8] shadow-[0_4px_12px_rgba(35,24,21,0.18)]"
+                            : "text-[#3B2D28] hover:bg-[#EFE7DD] hover:text-[#231815]"
                         }`}
                       >
                         <span className="flex items-center gap-2.5">
                           <Icon
                             className={`${item.anim} h-4 w-4 shrink-0 ${
-                              ativo ? "text-[#EB5A1E]" : "text-[#64646C]"
+                              ativo ? "text-[#B89768]" : "text-[#6B5B53]"
                             }`}
                             aria-hidden="true"
                           />
@@ -241,7 +255,7 @@ export function AppShell({
                         {ativo && (
                           <span
                             aria-hidden="true"
-                            className="h-1.5 w-1.5 rounded-full bg-[#EB5A1E]"
+                            className="h-1.5 w-1.5 rounded-full bg-[#B89768]"
                           />
                         )}
                       </Link>
@@ -250,33 +264,33 @@ export function AppShell({
                 )}
               </nav>
 
-              {/* Barra de Ativos (Assets da Loja) na lateral esquerda */}
+              {/* Barra de Ativos da Loja na lateral esquerda */}
               {sessao.papel !== "suporte" && (
-                <div className="space-y-1 border-t border-[#E4E4E7] pt-2.5">
+                <div className="space-y-1 border-t border-[#E2D7CA] pt-2.5">
                   <div className="flex items-center justify-between px-2.5">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E8E96]">
+                    <p className="font-arch text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#8A7A70]">
                       Ativos da Loja
                     </p>
-                    <span className="rounded-full bg-[#FFF1EB] px-1.5 py-0.5 text-[9px] font-bold text-[#EB5A1E]">
-                      Rápido
+                    <span className="rounded-full bg-[#EFE7DD] px-1.5 py-0.5 text-[9px] font-bold text-[#8C4A2F]">
+                      Atelier
                     </span>
                   </div>
                   <div className="space-y-0.5">
                     {ATIVOS_LATERAIS.map((ativoItem) => {
                       const Icon = ativoItem.icon;
                       const classeBase =
-                        "veste-press veste-icon-trigger flex min-h-[32px] items-center justify-between rounded-xl border border-transparent bg-[#F5F5F6] px-2.5 py-1 text-[11px] font-semibold text-[#0B0B0C] transition hover:border-[#EB5A1E]/40 hover:bg-[#FFF1EB]";
+                        "veste-press veste-icon-trigger flex min-h-[32px] items-center justify-between rounded-xl border border-transparent bg-[#EFE7DD] px-2.5 py-1 text-[11px] font-semibold text-[#231815] transition hover:border-[#B89768]/60 hover:bg-[#F4EBE2]";
                       if (ativoItem.download) {
                         return (
                           <a key={ativoItem.label} href={ativoItem.href} className={classeBase}>
                             <span className="flex min-w-0 items-center gap-2">
                               <Icon
-                                className={`${ativoItem.anim} h-3.5 w-3.5 shrink-0 text-[#EB5A1E]`}
+                                className={`${ativoItem.anim} h-3.5 w-3.5 shrink-0 text-[#8C4A2F]`}
                                 aria-hidden="true"
                               />
                               <span className="truncate">{ativoItem.label}</span>
                             </span>
-                            <ArrowUpRight className="veste-anim-nudge h-3 w-3 shrink-0 text-[#8E8E96]" />
+                            <ArrowUpRight className="veste-anim-nudge h-3 w-3 shrink-0 text-[#8A7A70]" />
                           </a>
                         );
                       }
@@ -284,12 +298,12 @@ export function AppShell({
                         <Link key={ativoItem.label} href={ativoItem.href} className={classeBase}>
                           <span className="flex min-w-0 items-center gap-2">
                             <Icon
-                              className={`${ativoItem.anim} h-3.5 w-3.5 shrink-0 text-[#EB5A1E]`}
+                              className={`${ativoItem.anim} h-3.5 w-3.5 shrink-0 text-[#8C4A2F]`}
                               aria-hidden="true"
                             />
                             <span className="truncate">{ativoItem.label}</span>
                           </span>
-                          <span className="shrink-0 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-bold text-[#64646C]">
+                          <span className="shrink-0 rounded-full bg-[#FCF9F5] px-1.5 py-0.5 text-[9px] font-bold text-[#6B5B53]">
                             {ativoItem.tag}
                           </span>
                         </Link>
@@ -300,20 +314,20 @@ export function AppShell({
               )}
             </div>
 
-            {/* Base da sidebar: Dica 1 (Modo escuro que espalha) + Operador + Sair */}
-            <div className="mt-2 space-y-1.5 border-t border-[#E4E4E7] pt-2">
+            {/* Base da sidebar: Dica 1 (Marfim <-> Espresso) + Operador + Sair */}
+            <div className="mt-2 space-y-1.5 border-t border-[#E2D7CA] pt-2">
               <ThemeSpreadToggle />
 
-              <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#F5F5F6] px-2.5 py-1.5">
+              <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#EFE7DD] px-2.5 py-1.5">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0B0B0C] text-[11px] font-bold text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#231815] text-[11px] font-bold text-[#B89768]">
                     {sessao.usuarioNome.slice(0, 2).toUpperCase()}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-[#0B0B0C]">
+                    <p className="truncate text-xs font-bold text-[#231815]">
                       {sessao.usuarioNome.split(" ")[0]}
                     </p>
-                    <p className="truncate text-[10px] capitalize text-[#64646C]">{sessao.papel}</p>
+                    <p className="truncate text-[10px] capitalize text-[#6B5B53]">{sessao.papel}</p>
                   </div>
                 </div>
                 <button
@@ -321,7 +335,7 @@ export function AppShell({
                   onClick={sair}
                   aria-label="Sair"
                   title="Sair da conta"
-                  className="veste-press veste-icon-trigger flex h-9 w-9 min-h-[36px] shrink-0 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#64646C] hover:border-[#EB5A1E] hover:text-[#EB5A1E]"
+                  className="veste-press veste-icon-trigger flex h-9 w-9 min-h-[36px] shrink-0 items-center justify-center rounded-full border border-[#E2D7CA] bg-[#FCF9F5] text-[#6B5B53] hover:border-[#B89768] hover:text-[#231815]"
                 >
                   <LogOut className="veste-anim-nudge h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -335,21 +349,25 @@ export function AppShell({
             ==================================================================== */}
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="no-print px-4 pt-3 lg:px-5 lg:pt-3">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#E4E4E7] bg-white px-4 py-3 shadow-[0_1px_4px_rgba(0,0,0,0.03)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#E2D7CA] bg-[#FCF9F5] px-4 py-3 shadow-[0_1px_4px_rgba(35,24,21,0.03)]">
               <div className="flex min-w-0 items-center gap-2.5">
                 <Link
                   href="/hoje"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EB5A1E] text-white lg:hidden"
-                  aria-label="Início Veste"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#231815] p-1.5 lg:hidden"
+                  aria-label="Início Bella Veste"
                 >
-                  <Shirt className="h-4 w-4" aria-hidden="true" />
+                  <img
+                    src="/marca/bella-veste-monograma-bv-champagne.svg"
+                    alt="BV"
+                    className="h-full w-full object-contain"
+                  />
                 </Link>
                 <div className="min-w-0">
-                  <h1 className="truncate text-lg font-bold leading-tight tracking-tight text-[#0B0B0C] lg:text-xl">
+                  <h1 className="font-display truncate text-xl font-medium leading-tight tracking-tight text-[#231815] lg:text-2xl">
                     {titulo}
                   </h1>
                   {subtitulo && (
-                    <p className="truncate text-xs text-[#64646C]">{subtitulo}</p>
+                    <p className="truncate text-xs text-[#6B5B53]">{subtitulo}</p>
                   )}
                 </div>
               </div>
@@ -362,7 +380,7 @@ export function AppShell({
                 <button
                   type="button"
                   onClick={sair}
-                  className="veste-press inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#F5F5F6] px-3 py-2 text-xs font-semibold text-[#0B0B0C] hover:border-[#EB5A1E] lg:hidden"
+                  className="veste-press inline-flex items-center gap-1.5 rounded-full border border-[#E2D7CA] bg-[#EFE7DD] px-3 py-2 text-xs font-semibold text-[#231815] hover:border-[#B89768] lg:hidden"
                 >
                   <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Sair</span>
@@ -385,7 +403,7 @@ export function AppShell({
       {sessao.papel !== "suporte" && (
         <nav
           aria-label="Navegação móvel"
-          className="no-print fixed bottom-0 left-0 right-0 z-30 grid grid-cols-4 border-t border-[#E4E4E7] bg-white/95 backdrop-blur lg:hidden"
+          className="no-print fixed bottom-0 left-0 right-0 z-30 grid grid-cols-4 border-t border-[#E2D7CA] bg-[#FCF9F5]/95 backdrop-blur lg:hidden"
         >
           {ITENS_MOBILE.map((item) => {
             const Icon = item.icon;
@@ -396,7 +414,7 @@ export function AppShell({
                 href={item.href}
                 aria-current={ativo ? "page" : undefined}
                 className={`btn-touch flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold ${
-                  ativo ? "text-[#EB5A1E]" : "text-[#64646C]"
+                  ativo ? "text-[#8C4A2F]" : "text-[#6B5B53]"
                 }`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />

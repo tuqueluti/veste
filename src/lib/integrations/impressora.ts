@@ -46,6 +46,7 @@ export function montarTextoComprovanteTermico(dados: CupomImpressaoDados): strin
   }
 
   linhas.push(dados.empresaNome.toUpperCase());
+  linhas.push("MODA FEMININA & MASCULINA");
   linhas.push(dados.lojaNome);
   linhas.push(linha);
   linhas.push(
@@ -93,6 +94,7 @@ export function montarTextoComprovanteTermico(dados: CupomImpressaoDados): strin
   if (dados.chaveFiscal) {
     linhas.push(`Chave: ${dados.chaveFiscal}`);
   }
+  linhas.push("Estilo, conforto e elegância.");
   if (dados.ambiente !== "producao") {
     linhas.push("SIMULAÇÃO • SEM VALOR FISCAL");
   }

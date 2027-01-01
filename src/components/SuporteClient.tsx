@@ -40,13 +40,13 @@ export function SuporteClient({ sessao }: { sessao: ContextoSessao }) {
                 {dados.empresas.map((e) => (
                   <div
                     key={String(e.id)}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2D7CA] bg-[#EFE7DD] p-3"
                   >
                     <div>
                       <p className="font-bold">
                         {String(e.nome_fantasia)} ({String(e.cidade)}/{String(e.uf)})
                       </p>
-                      <p className="text-[#64646C]">
+                      <p className="text-[#6B5B53]">
                         Ambiente: {String(e.ambiente)} · Plano: {String(e.plano)} · Venc.:{" "}
                         {e.assinatura_vence_em ? formatarDataCurta(String(e.assinatura_vence_em)) : "—"}
                       </p>
@@ -70,11 +70,11 @@ export function SuporteClient({ sessao }: { sessao: ContextoSessao }) {
             <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
               <h2 className="mb-3 text-base font-bold">Fila de chamados</h2>
               {dados.chamados.length === 0 ? (
-                <p className="text-xs text-[#64646C]">Nenhum chamado pendente.</p>
+                <p className="text-xs text-[#6B5B53]">Nenhum chamado pendente.</p>
               ) : (
                 <div className="space-y-2 text-xs">
                   {dados.chamados.map((c) => (
-                    <div key={String(c.id)} className="rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3">
+                    <div key={String(c.id)} className="rounded-xl border border-[#E2D7CA] bg-[#EFE7DD] p-3">
                       <div className="flex justify-between">
                         <strong>
                           {String(c.protocolo)} · {String(c.empresa_nome)} · {String(c.titulo)}

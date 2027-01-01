@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 /* ============================================================================
-   DICA 1: MODO ESCURO QUE ESPALHA (Toggle Sol/Lua + View Transition circular + partículas)
+   DICA 1: MODO ESCURO QUE ESPALHA (Marfim Atelier <-> Espresso Couture + partículas Champagne)
    ============================================================================ */
 export function ThemeSpreadToggle({ compacto = false }: { compacto?: boolean }) {
   const [dark, setDark] = useState(false);
@@ -70,14 +70,14 @@ export function ThemeSpreadToggle({ compacto = false }: { compacto?: boolean }) 
     <button
       type="button"
       onClick={alternar}
-      aria-label={dark ? "Ativar modo claro" : "Ativar modo escuro"}
-      title="Mesma página, novo clima — alternar tema"
-      className={`veste-press veste-icon-trigger relative inline-flex items-center justify-between gap-2 rounded-full border border-[#E4E4E7] bg-[#F5F5F6] px-3 py-2 text-xs font-semibold text-[#0B0B0C] transition hover:border-[#EB5A1E] ${
-        compacto ? "min-h-[44px]" : "w-full"
+      aria-label={dark ? "Ativar modo Marfim Atelier" : "Ativar modo Espresso Couture"}
+      title="Alternar entre Marfim Atelier (claro) e Espresso Couture (escuro)"
+      className={`veste-press veste-icon-trigger relative inline-flex items-center justify-between gap-2 rounded-full border border-[#E2D7CA] bg-[#EFE7DD] px-3 py-1.5 text-xs font-semibold text-[#231815] transition hover:border-[#B89768] ${
+        compacto ? "min-h-[44px]" : "w-full min-h-[38px]"
       }`}
     >
       <span className="flex items-center gap-2">
-        <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-[#EB5A1E] text-white">
+        <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-[#231815] text-[#B89768]">
           {dark ? (
             <Moon className="veste-anim-swing h-3.5 w-3.5" aria-hidden="true" />
           ) : (
@@ -88,7 +88,7 @@ export function ThemeSpreadToggle({ compacto = false }: { compacto?: boolean }) 
               <span
                 key={`${burstKey}_${i}`}
                 aria-hidden="true"
-                className="veste-particle pointer-events-none absolute h-1.5 w-1.5 rounded-full bg-[#EB5A1E]"
+                className="veste-particle pointer-events-none absolute h-1.5 w-1.5 rounded-full bg-[#B89768]"
                 style={
                   {
                     "--px": pt.px,
@@ -98,16 +98,16 @@ export function ThemeSpreadToggle({ compacto = false }: { compacto?: boolean }) 
               />
             ))}
         </span>
-        {!compacto && <span>{dark ? "Clima escuro" : "Clima claro"}</span>}
+        {!compacto && <span>{dark ? "Espresso Noir" : "Marfim Atelier"}</span>}
       </span>
       <span
         aria-hidden="true"
         className={`relative h-5 w-9 rounded-full transition-colors ${
-          dark ? "bg-[#EB5A1E]" : "bg-[#D4D4D8]"
+          dark ? "bg-[#B89768]" : "bg-[#C9BEB2]"
         }`}
       >
         <span
-          className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform duration-200 ${
+          className={`absolute top-0.5 h-4 w-4 rounded-full bg-[#FCF9F5] shadow transition-transform duration-200 ${
             dark ? "translate-x-4" : "translate-x-0.5"
           }`}
         />
@@ -175,7 +175,7 @@ export function RollingNumber({
 /* ============================================================================
    DICA 3: TEXTO QUE DECIFRA (Scramble controlada ao montar e no hover)
    ============================================================================ */
-const GLIFOS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@%*+";
+const GLIFOS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·—";
 
 export function ScrambleText({
   texto,
@@ -188,7 +188,10 @@ export function ScrambleText({
   const timerRef = useRef<number | null>(null);
 
   function decifrar() {
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       setExibido(texto);
       return;
     }
@@ -199,7 +202,7 @@ export function ScrambleText({
       const prox = texto
         .split("")
         .map((c, idx) => {
-          if (c === " " || c === "·" || c === "•") return c;
+          if (c === " " || c === "·" || c === "•" || c === ",") return c;
           if (idx < progresso) return c;
           return GLIFOS[(idx * 7 + progresso * 3) % GLIFOS.length]!;
         })
@@ -254,16 +257,16 @@ export function AnimatedCheckSvg({
         cx="18"
         cy="18"
         r="15"
-        stroke={ativo ? "#16A34A" : "#D4D4D8"}
-        strokeWidth="2.5"
-        fill={ativo ? "#EAF6EE" : "transparent"}
+        stroke={ativo ? "#2F6B48" : "#C9BEB2"}
+        strokeWidth="2.4"
+        fill={ativo ? "#EAF4EE" : "transparent"}
         className={ativo ? "veste-check-circle" : ""}
       />
       {ativo && (
         <path
           d="M11.5 18.5L16 23L25 13.5"
-          stroke="#16A34A"
-          strokeWidth="2.8"
+          stroke="#2F6B48"
+          strokeWidth="2.6"
           strokeLinecap="round"
           strokeLinejoin="round"
           className="veste-check-mark"
@@ -289,7 +292,7 @@ export function AvatarFan({
       onMouseLeave={() => setAberto(false)}
       onClick={() => setAberto((v) => !v)}
       role="group"
-      aria-label="Equipe da loja (passe o mouse para abrir em leque)"
+      aria-label="Equipe Bella Veste (passe o mouse para abrir em leque)"
       className="flex cursor-pointer items-center py-1"
     >
       {membros.slice(0, 5).map((m, idx) => {
@@ -301,18 +304,18 @@ export function AvatarFan({
         const angulo = aberto ? (idx - Math.floor(membros.length / 2)) * 4 : 0;
         const cor =
           idx % 3 === 0
-            ? "bg-[#0B0B0C] text-white"
+            ? "bg-[#231815] text-[#F5EFE8]"
             : idx % 3 === 1
-              ? "bg-[#EB5A1E] text-white"
-              : "bg-white text-[#0B0B0C] border border-[#D4D4D8]";
+              ? "bg-[#8C4A2F] text-[#F5EFE8]"
+              : "bg-[#EFE7DD] text-[#231815] border border-[#C9BEB2]";
         return (
           <div
             key={m.id}
             title={`${m.nome} (${m.papel})`}
-            className={`relative flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#ECECEC] text-xs font-bold shadow-sm transition-all duration-300 ${cor}`}
+            className={`relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#FCF9F5] text-xs font-bold shadow-sm transition-all duration-300 ${cor}`}
             style={{
               transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
-              marginLeft: idx === 0 ? 0 : aberto ? 6 : -14,
+              marginLeft: idx === 0 ? 0 : aberto ? 6 : -12,
               transform: aberto
                 ? `translateY(-3px) rotate(${angulo}deg) scale(1.06)`
                 : "translateY(0) rotate(0deg) scale(1)",
@@ -328,12 +331,18 @@ export function AvatarFan({
 }
 
 /* ============================================================================
-   DICA 6: PILHA DE NOTIFICAÇÃO (Cards empilhados que expandem ao clicar/hover)
+   DICA 6: PILHA DE NOTIFICAÇÃO (Cards empilhados que expandem ao clicar)
    ============================================================================ */
 export function NotificationStack({
   itens,
 }: {
-  itens: Array<{ titulo: string; detalhe: string; tempo: string; rota: string; prioridade?: "alta" | "media" }>;
+  itens: Array<{
+    titulo: string;
+    detalhe: string;
+    tempo: string;
+    rota: string;
+    prioridade?: "alta" | "media";
+  }>;
 }) {
   const [expandido, setExpandido] = useState(false);
 
@@ -342,14 +351,14 @@ export function NotificationStack({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B0B0C]">
-          <Bell className="veste-anim-swing h-3.5 w-3.5 text-[#EB5A1E]" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#231815]">
+          <Bell className="veste-anim-swing h-3.5 w-3.5 text-[#8C4A2F]" />
           <span>Pilha de notificações ({itens.length})</span>
         </span>
         <button
           type="button"
           onClick={() => setExpandido((v) => !v)}
-          className="min-h-[34px] rounded-full bg-[#F5F5F6] px-3 text-[11px] font-bold text-[#EB5A1E] hover:bg-[#FFF1EB]"
+          className="min-h-[34px] rounded-full bg-[#EFE7DD] px-3 text-[11px] font-bold text-[#8C4A2F] hover:bg-[#E6DACB]"
         >
           {expandido ? "Recolher pilha" : "Expandir pilha"}
         </button>
@@ -376,7 +385,7 @@ export function NotificationStack({
                   setExpandido(true);
                 }
               }}
-              className={`block rounded-2xl border border-[#E4E4E7] bg-white p-3.5 shadow-sm transition-all duration-300 hover:border-[#EB5A1E] ${
+              className={`block rounded-2xl border border-[#E2D7CA] bg-[#FCF9F5] p-3.5 shadow-sm transition-all duration-300 hover:border-[#B89768] ${
                 expandido ? "relative mb-2" : "absolute left-0 right-0 top-0"
               }`}
               style={{
@@ -388,10 +397,10 @@ export function NotificationStack({
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-[#0B0B0C]">{item.titulo}</p>
-                  <p className="mt-0.5 truncate text-[11px] text-[#64646C]">{item.detalhe}</p>
+                  <p className="truncate text-xs font-bold text-[#231815]">{item.titulo}</p>
+                  <p className="mt-0.5 truncate text-[11px] text-[#6B5B53]">{item.detalhe}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-[#F5F5F6] px-2 py-0.5 text-[10px] font-semibold text-[#64646C]">
+                <span className="shrink-0 rounded-full bg-[#EFE7DD] px-2 py-0.5 text-[10px] font-semibold text-[#6B5B53]">
                   {item.tempo}
                 </span>
               </div>
@@ -404,7 +413,7 @@ export function NotificationStack({
 }
 
 /* ============================================================================
-   DICA 4 + DICA 8 + DICA 10: ARRASTAR QUE LEVANTA + CERTINHO QUE DESENHA + APAGAR QUE FECHA
+   DICA 4 + DICA 8 + DICA 10: ARRASTAR QUE LEVANTA + CERTINHO SVG + APAGAR QUE FECHA
    ============================================================================ */
 export interface TarefaLoja {
   id: string;
@@ -413,11 +422,7 @@ export interface TarefaLoja {
   concluida: boolean;
 }
 
-export function DraggablePriorityList({
-  iniciais,
-}: {
-  iniciais: TarefaLoja[];
-}) {
+export function DraggablePriorityList({ iniciais }: { iniciais: TarefaLoja[] }) {
   const [itens, setItens] = useState<TarefaLoja[]>(iniciais);
   const [arrastandoId, setArrastandoId] = useState<string | null>(null);
   const [fechandoIds, setFechandoIds] = useState<Record<string, boolean>>({});
@@ -465,15 +470,15 @@ export function DraggablePriorityList({
                 onDragEnd={() => setArrastandoId(null)}
                 className={`flex items-center justify-between gap-2.5 rounded-2xl border px-3 py-2.5 transition-all duration-200 ${
                   fechando
-                    ? "border-[#F3C2BC] bg-[#FDF0EE]"
+                    ? "border-[#E4B8B2] bg-[#FBECE9]"
                     : levantado
-                      ? "scale-[1.03] border-[#EB5A1E] bg-white shadow-[0_14px_30px_rgba(11,11,12,0.16)]"
-                      : "border-transparent bg-[#F5F5F6] hover:border-[#E4E4E7]"
+                      ? "scale-[1.03] border-[#B89768] bg-[#FCF9F5] shadow-[0_14px_30px_rgba(35,24,21,0.16)]"
+                      : "border-transparent bg-[#EFE7DD] hover:border-[#C9BEB2]"
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
-                    className="cursor-grab text-[#8E8E96] active:cursor-grabbing"
+                    className="cursor-grab text-[#8A7A70] active:cursor-grabbing"
                     title="Arraste para reordenar"
                   >
                     <GripVertical className="h-4 w-4" />
@@ -489,12 +494,12 @@ export function DraggablePriorityList({
                   <div className="min-w-0">
                     <p
                       className={`truncate text-xs font-bold ${
-                        t.concluida ? "text-[#8E8E96] line-through" : "text-[#0B0B0C]"
+                        t.concluida ? "text-[#8A7A70] line-through" : "text-[#231815]"
                       }`}
                     >
                       {t.titulo}
                     </p>
-                    <p className="text-[11px] text-[#64646C]">{t.prazo}</p>
+                    <p className="text-[11px] text-[#6B5B53]">{t.prazo}</p>
                   </div>
                 </div>
 
@@ -502,7 +507,7 @@ export function DraggablePriorityList({
                   type="button"
                   aria-label="Apagar prioridade"
                   onClick={() => apagarComFechamento(t.id)}
-                  className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-full text-[#8E8E96] transition hover:bg-[#FDF0EE] hover:text-[#991B1B]"
+                  className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-full text-[#8A7A70] transition hover:bg-[#FBECE9] hover:text-[#8C2D23]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -516,7 +521,7 @@ export function DraggablePriorityList({
 }
 
 /* ============================================================================
-   DICA 7 + DICA 10: ARRASTAR PRO LADO (Swipe para revelar ações) + APAGAR QUE FECHA
+   DICA 7 + DICA 10: ARRASTAR PRO LADO + APAGAR QUE FECHA
    ============================================================================ */
 export function SwipeActionRow({
   children,
@@ -565,7 +570,6 @@ export function SwipeActionRow({
     <div className="veste-collapse-row" data-closing={fechando ? "true" : "false"}>
       <div className="veste-collapse-inner">
         <div className="relative overflow-hidden rounded-2xl">
-          {/* Ações reveladas atrás do card ao deslizar para a esquerda */}
           <div className="absolute inset-y-0 right-0 flex items-stretch">
             {onArquivar && (
               <button
@@ -574,30 +578,29 @@ export function SwipeActionRow({
                   setOffsetX(0);
                   onArquivar();
                 }}
-                className="flex w-[66px] flex-col items-center justify-center gap-0.5 bg-[#0B0B0C] px-2 text-[10px] font-bold text-white"
+                className="flex w-[66px] flex-col items-center justify-center gap-0.5 bg-[#231815] px-2 text-[10px] font-bold text-[#F5EFE8]"
               >
-                <Bookmark className="h-3.5 w-3.5 text-[#EB5A1E]" />
+                <Bookmark className="h-3.5 w-3.5 text-[#B89768]" />
                 <span>{rotuloArquivar}</span>
               </button>
             )}
             <button
               type="button"
               onClick={executarApagar}
-              className="flex w-[66px] flex-col items-center justify-center gap-0.5 bg-[#DC2626] px-2 text-[10px] font-bold text-white"
+              className="flex w-[66px] flex-col items-center justify-center gap-0.5 bg-[#8C2D23] px-2 text-[10px] font-bold text-white"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Apagar</span>
             </button>
           </div>
 
-          {/* Conteúdo frontal arrastável */}
           <div
             onPointerDown={aoPointerDown}
             onPointerMove={aoPointerMove}
             onPointerUp={aoPointerUp}
             onPointerCancel={aoPointerUp}
             className={`relative z-10 touch-pan-y transition-transform duration-200 ${
-              fechando ? "bg-[#FDF0EE]" : ""
+              fechando ? "bg-[#FBECE9]" : ""
             }`}
             style={{
               transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -613,7 +616,7 @@ export function SwipeActionRow({
 }
 
 /* ============================================================================
-   DICA 9: CARROSSEL COM PROFUNDIDADE (Cards em perspectiva 3D / escala por distância)
+   DICA 9: CARROSSEL COM PROFUNDIDADE (Card central Espresso Couture + Champagne Sutil)
    ============================================================================ */
 export interface CardVitrineProfundidade {
   id: string;
@@ -625,11 +628,7 @@ export interface CardVitrineProfundidade {
   destaqueCor: string;
 }
 
-export function DepthPieceCarousel({
-  cards,
-}: {
-  cards: CardVitrineProfundidade[];
-}) {
+export function DepthPieceCarousel({ cards }: { cards: CardVitrineProfundidade[] }) {
   const [ativo, setAtivo] = useState(Math.min(1, Math.max(0, cards.length - 1)));
 
   if (cards.length === 0) return null;
@@ -641,9 +640,11 @@ export function DepthPieceCarousel({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-base font-bold text-[#0B0B0C]">Vitrine em Profundidade</h3>
-          <p className="text-xs text-[#64646C]">
-            Peças em foco na loja · clique nos cartões laterais para girar
+          <h3 className="font-display text-lg font-medium text-[#231815]">
+            Vitrine em Profundidade
+          </h3>
+          <p className="text-xs text-[#6B5B53]">
+            Curadoria feminina &amp; masculina · clique nos cartões laterais para girar
           </p>
         </div>
         <div className="flex items-center gap-1.5">
@@ -651,7 +652,7 @@ export function DepthPieceCarousel({
             type="button"
             onClick={anterior}
             aria-label="Peça anterior"
-            className="veste-press flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#0B0B0C] hover:border-[#EB5A1E]"
+            className="veste-press flex h-10 w-10 items-center justify-center rounded-full border border-[#E2D7CA] bg-[#FCF9F5] text-[#231815] hover:border-[#B89768]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -659,14 +660,14 @@ export function DepthPieceCarousel({
             type="button"
             onClick={proximo}
             aria-label="Próxima peça"
-            className="veste-press flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#0B0B0C] hover:border-[#EB5A1E]"
+            className="veste-press flex h-10 w-10 items-center justify-center rounded-full border border-[#E2D7CA] bg-[#FCF9F5] text-[#231815] hover:border-[#B89768]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      <div className="relative flex h-[230px] items-center justify-center overflow-hidden rounded-[24px] bg-[#F5F5F6] px-4">
+      <div className="risca-atelier-marfim relative flex h-[236px] items-center justify-center overflow-hidden rounded-[24px] border border-[#E2D7CA] bg-[#EFE7DD] px-4">
         {cards.map((c, idx) => {
           let dist = idx - ativo;
           if (dist > cards.length / 2) dist -= cards.length;
@@ -678,7 +679,7 @@ export function DepthPieceCarousel({
           const ehCentro = dist === 0;
           const translateX = dist * 138;
           const scale = ehCentro ? 1 : Math.abs(dist) === 1 ? 0.84 : 0.7;
-          const opacity = ehCentro ? 1 : Math.abs(dist) === 1 ? 0.72 : 0.35;
+          const opacity = ehCentro ? 1 : Math.abs(dist) === 1 ? 0.76 : 0.38;
           const rotateY = dist * -10;
           const zIndex = 20 - Math.abs(dist) * 5;
 
@@ -686,10 +687,10 @@ export function DepthPieceCarousel({
             <div
               key={c.id}
               onClick={() => !ehCentro && setAtivo(idx)}
-              className={`absolute flex w-[184px] flex-col overflow-hidden rounded-[22px] border p-3 transition-all duration-300 ${
+              className={`absolute flex w-[186px] flex-col overflow-hidden rounded-[22px] border p-3 transition-all duration-300 ${
                 ehCentro
-                  ? "border-[#EB5A1E] bg-[#EB5A1E] text-white shadow-[0_16px_36px_rgba(235,90,30,0.32)]"
-                  : "cursor-pointer border-[#E4E4E7] bg-white text-[#0B0B0C] shadow-sm"
+                  ? "border-[#B89768] bg-[#231815] text-[#F5EFE8] shadow-[0_18px_36px_rgba(35,24,21,0.34)]"
+                  : "cursor-pointer border-[#E2D7CA] bg-[#FCF9F5] text-[#231815] shadow-sm"
               }`}
               style={{
                 transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -701,14 +702,18 @@ export function DepthPieceCarousel({
               <div className="flex items-center justify-between text-[10px] font-bold">
                 <span
                   className={`rounded-full px-2 py-0.5 ${
-                    ehCentro ? "bg-white/20 text-white" : "bg-[#F5F5F6] text-[#0B0B0C]"
+                    ehCentro
+                      ? "border border-[#B89768]/50 bg-[#111010] text-[#B89768]"
+                      : "bg-[#EFE7DD] text-[#231815]"
                   }`}
                 >
                   {c.referencia}
                 </span>
-                <span className="tabular-nums">{c.precoTexto}</span>
+                <span className={`tabular-nums ${ehCentro ? "text-[#F5EFE8]" : "text-[#8C4A2F]"}`}>
+                  {c.precoTexto}
+                </span>
               </div>
-              <div className="my-2 flex h-24 items-center justify-center overflow-hidden rounded-xl bg-[#F5F5F6]">
+              <div className="my-2 flex h-24 items-center justify-center overflow-hidden rounded-xl bg-[#F5EFE8]">
                 <img src={c.foto} alt={c.nome} className="h-full w-full object-contain" />
               </div>
               <p className="truncate text-xs font-bold">{c.nome}</p>
@@ -717,7 +722,7 @@ export function DepthPieceCarousel({
                 {ehCentro && (
                   <Link
                     href="/vender"
-                    className="inline-flex min-h-0 items-center font-bold underline"
+                    className="inline-flex min-h-0 items-center font-bold text-[#B89768] underline"
                   >
                     Vender
                     <ArrowUpRight className="h-3 w-3" />

@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Crown,
   Download,
   ShoppingBag,
   Plus,
@@ -86,7 +85,7 @@ interface PainelHojeDados {
   }>;
 }
 
-/** Medidor semicircular segmentado animado (14 blocos em laranja #EB5A1E) */
+/** Medidor semicircular segmentado animado (14 blocos em Conhaque Sela / Champagne Sutil) */
 function MedidorSemicircularAnimado({
   percentual,
   rotulo,
@@ -125,7 +124,7 @@ function MedidorSemicircularAnimado({
               width="15"
               height="38"
               rx="4.5"
-              fill={ativo ? "#EB5A1E" : "#EFEFF1"}
+              fill={ativo ? (idx === blocosAtivos - 1 ? "#B89768" : "#8C4A2F") : "#EFE7DD"}
               transform={`rotate(${rotacao} ${x} ${y})`}
               className="veste-gauge-block"
               style={
@@ -139,17 +138,17 @@ function MedidorSemicircularAnimado({
       </svg>
 
       <div className="-mt-16 text-center">
-        <p className="text-4xl font-bold tracking-tight text-[#0B0B0C]">
+        <p className="font-display text-4xl font-semibold tracking-tight text-[#231815]">
           <RollingNumber valor={`${pctLimpo.toFixed(1)}%`} />
         </p>
-        <p className="mt-1 text-xs font-medium text-[#64646C]">{rotulo}</p>
+        <p className="mt-1 text-xs font-medium text-[#6B5B53]">{rotulo}</p>
       </div>
     </div>
   );
 }
 
-/** Dial circular preto (#0B0B0C) com 12 pontos e arco laranja animado */
-function DialCircularEscuro({
+/** Dial circular Obsidiana Noir (#111010) com 12 pontos Marfim e arco Champagne Sutil (#B89768) */
+function DialCircularObsidiana({
   percentual,
   rotulo,
 }: {
@@ -168,7 +167,7 @@ function DialCircularEscuro({
   }, []);
 
   return (
-    <div className="veste-card-lift relative mx-auto flex h-[178px] w-[178px] items-center justify-center rounded-full bg-[#0B0B0C] shadow-[0_12px_28px_rgba(11,11,12,0.2)]">
+    <div className="veste-card-lift relative mx-auto flex h-[178px] w-[178px] items-center justify-center rounded-full border border-[#B89768]/30 bg-[#111010] shadow-[0_14px_30px_rgba(17,16,16,0.28)]">
       <svg
         viewBox="0 0 160 160"
         className="h-full w-full"
@@ -179,14 +178,14 @@ function DialCircularEscuro({
           const ang = (idx * 30 - 90) * (Math.PI / 180);
           const x = 80 + 50 * Math.cos(ang);
           const y = 80 + 50 * Math.sin(ang);
-          return <circle key={idx} cx={x} cy={y} r="3.4" fill="#FFFFFF" opacity="0.92" />;
+          return <circle key={idx} cx={x} cy={y} r="3.2" fill="#F5EFE8" opacity="0.88" />;
         })}
         <circle
           cx="80"
           cy="80"
           r={r}
           fill="none"
-          stroke="rgba(255,255,255,0.12)"
+          stroke="rgba(245,239,232,0.12)"
           strokeWidth="8"
         />
         <circle
@@ -194,7 +193,7 @@ function DialCircularEscuro({
           cy="80"
           r={r}
           fill="none"
-          stroke="#EB5A1E"
+          stroke="#B89768"
           strokeWidth="8"
           strokeLinecap="round"
           strokeDasharray={`${circ}`}
@@ -206,10 +205,12 @@ function DialCircularEscuro({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-2xl font-bold text-white">
+        <span className="font-display text-2xl font-medium text-[#F5EFE8]">
           <RollingNumber valor={`${pct.toFixed(1)}%`} />
         </span>
-        <span className="mt-0.5 text-[11px] font-medium text-[#A1A1AA]">{rotulo}</span>
+        <span className="font-arch mt-0.5 text-[9.5px] uppercase tracking-[0.16em] text-[#C9BEB2]">
+          {rotulo}
+        </span>
       </div>
     </div>
   );
@@ -255,14 +256,14 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
       titulo:
         dados.indicadores.esperadoCaixaCentavos !== null
           ? `Conferir gaveta do turno (${formatarReais(dados.indicadores.esperadoCaixaCentavos)})`
-          : "Abrir turno de caixa antes do pico",
+          : "Abrir turno de caixa antes do movimento",
       prazo: "Fechamento cego do dia",
       concluida: dados.indicadores.esperadoCaixaCentavos !== null,
     });
     lista.push({
       id: "vitrine_etiquetas",
-      titulo: "Revisar etiquetas Code 128 da vitrine",
-      prazo: "Arara principal · Araranguá/SC",
+      titulo: "Revisar hangtags 450 g/m² e Code 128 da vitrine",
+      prazo: "Bella Veste · Moda Feminina & Masculina",
       concluida: false,
     });
     return lista;
@@ -277,7 +278,7 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
       detalhe: `${p.categoria} · ${p.totalDisponivel} livre(s)`,
       precoTexto: formatarReais(p.precoCentavos),
       foto: p.fotoUrl,
-      destaqueCor: "#EB5A1E",
+      destaqueCor: "#231815",
     }));
   }, [dados]);
 
@@ -285,11 +286,11 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
     return (
       <AppShell sessao={sessao} titulo="Hoje na Loja" subtitulo={sessao.lojaNome}>
         <div className="grid gap-5 lg:grid-cols-12">
-          <div className="h-[420px] animate-pulse rounded-[28px] bg-white lg:col-span-5" />
+          <div className="h-[420px] animate-pulse rounded-[28px] bg-[#FCF9F5] lg:col-span-5" />
           <div className="space-y-5 lg:col-span-7">
-            <div className="h-[58px] animate-pulse rounded-full bg-white" />
-            <div className="h-[190px] animate-pulse rounded-[28px] bg-white" />
-            <div className="h-[220px] animate-pulse rounded-[28px] bg-white" />
+            <div className="h-[58px] animate-pulse rounded-full bg-[#FCF9F5]" />
+            <div className="h-[190px] animate-pulse rounded-[28px] bg-[#FCF9F5]" />
+            <div className="h-[220px] animate-pulse rounded-[28px] bg-[#FCF9F5]" />
           </div>
         </div>
       </AppShell>
@@ -356,19 +357,19 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
     <AppShell
       sessao={sessao}
       titulo="Hoje na Loja"
-      subtitulo={`${formatarDataCurta(dados.dataReferencia)} · ${sessao.lojaNome}`}
+      subtitulo={`${formatarDataCurta(dados.dataReferencia)} · ${sessao.lojaNome} · Moda Feminina & Masculina`}
       acoesCabecalho={
         <div className="flex flex-wrap items-center gap-2">
           <a
             href="/api/hoje?tipo=exportar_csv"
-            className="veste-press veste-icon-trigger btn-touch inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-semibold text-[#0B0B0C] transition hover:border-[#EB5A1E]"
+            className="veste-press veste-icon-trigger btn-touch inline-flex items-center gap-2 rounded-full border border-[#E2D7CA] bg-[#FCF9F5] px-4 py-2 text-xs font-semibold text-[#231815] transition hover:border-[#B89768]"
           >
-            <Download className="veste-anim-bob h-3.5 w-3.5 text-[#EB5A1E]" />
+            <Download className="veste-anim-bob h-3.5 w-3.5 text-[#8C4A2F]" />
             <span>Baixar Relatório</span>
           </a>
           <Link
             href="/vender"
-            className="veste-press veste-icon-trigger btn-touch inline-flex items-center gap-2 rounded-full bg-[#EB5A1E] px-5 py-2 text-xs font-bold text-white shadow-[0_6px_18px_rgba(235,90,30,0.28)] transition hover:bg-[#D14A13]"
+            className="veste-press veste-icon-trigger btn-touch inline-flex items-center gap-2 rounded-full bg-[#8C4A2F] px-5 py-2 text-xs font-bold text-[#F5EFE8] shadow-[0_6px_18px_rgba(140,74,47,0.28)] transition hover:bg-[#723A23]"
           >
             <ShoppingBag className="veste-anim-swing h-3.5 w-3.5" />
             <span>Abrir Caixa / Vender</span>
@@ -378,35 +379,45 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
     >
       <div className="space-y-5">
         {/* ====================================================================
-            BLOCO BENTO LARANJA PRINCIPAL (Referência + Coreografia)
+            BLOCO BENTO PRINCIPAL — IDENTIDADE BELLA VESTE
             ==================================================================== */}
         <div className="grid gap-5 lg:grid-cols-12">
-          {/* COLUNA ESQUERDA (5 cols): Card Resumo de Vendas com Medidor Semicircular Animado */}
+          {/* COLUNA ESQUERDA (5 cols): Resumo de Vendas com Medidor Semicircular */}
           <section
-            className="veste-card-enter veste-card-lift flex flex-col justify-between rounded-[28px] border border-[#E4E4E7] bg-white p-6 shadow-[0_2px_10px_rgba(0,0,0,0.03)] lg:col-span-5"
+            className="veste-card-enter veste-card-lift flex flex-col justify-between rounded-[28px] border border-[#E2D7CA] bg-[#FCF9F5] p-6 shadow-[0_2px_10px_rgba(35,24,21,0.03)] lg:col-span-5"
             style={{ "--enter-delay": "0ms" } as React.CSSProperties}
           >
             <div>
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold tracking-tight text-[#0B0B0C]">
-                  Resumo de Vendas
-                </h2>
+                <div>
+                  <p className="font-arch text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8C4A2F]">
+                    Desempenho do Dia
+                  </p>
+                  <h2 className="font-display mt-0.5 text-2xl font-medium tracking-tight text-[#231815]">
+                    Resumo de Vendas
+                  </h2>
+                </div>
                 <Link
                   href="/vendas"
                   aria-label="Abrir histórico de vendas"
-                  className="veste-press veste-icon-trigger btn-touch flex h-11 w-11 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#0B0B0C] hover:border-[#EB5A1E]"
+                  className="veste-press veste-icon-trigger btn-touch flex h-11 w-11 items-center justify-center rounded-full border border-[#E2D7CA] bg-[#FCF9F5] text-[#231815] hover:border-[#B89768]"
                 >
                   <MoreHorizontal className="veste-anim-spin h-4 w-4" />
                 </Link>
               </div>
 
-              {/* Faixa interna com Dica 3 (Texto que decifra) */}
-              <div className="veste-icon-trigger mt-4 flex items-center gap-2.5 rounded-2xl bg-[#F5F5F6] px-4 py-3 text-xs font-medium text-[#3E3E44]">
-                <Crown className="veste-anim-swing h-4 w-4 shrink-0 text-[#EB5A1E]" />
-                <span className="truncate">
+              {/* Assinatura Editorial oficial com Dica 3 (ScrambleText) */}
+              <div className="veste-icon-trigger mt-4 flex items-center gap-2.5 rounded-2xl border border-[#E2D7CA]/70 bg-[#EFE7DD] px-4 py-2.5 text-xs">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#231815] p-1">
+                  <img
+                    src="/marca/bella-veste-monograma-bv-champagne.svg"
+                    alt="BV"
+                    className="veste-anim-swing h-full w-full object-contain"
+                  />
+                </span>
+                <span className="truncate font-display italic text-[#231815]">
                   <ScrambleText
-                    texto={`Araranguá/SC · Meta ${formatarReais(ind.metaDiariaCentavos)}`}
-                    className="font-semibold text-[#0B0B0C]"
+                    texto={`Estilo, conforto e elegância · Meta ${formatarReais(ind.metaDiariaCentavos)}`}
                   />
                 </span>
               </div>
@@ -424,43 +435,43 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
               </div>
             </div>
 
-            {/* Dois sub-cards inferiores (#F5F5F6) com Dica 2 (Número que gira) */}
+            {/* Sub-cards inferiores (#EFE7DD) com Dica 2 (RollingNumber) */}
             <div className="grid grid-cols-2 gap-3">
               <Link
                 href="/vendas"
-                className="veste-press veste-icon-trigger flex flex-col justify-between rounded-[22px] bg-[#F5F5F6] p-4 transition hover:bg-[#EFEFF1]"
+                className="veste-press veste-icon-trigger flex flex-col justify-between rounded-[22px] bg-[#EFE7DD] p-4 transition hover:bg-[#E7DDD0]"
               >
                 <div className="flex items-start justify-between gap-1">
-                  <span className="text-xs font-medium leading-tight text-[#64646C]">
+                  <span className="text-xs font-medium leading-tight text-[#6B5B53]">
                     Vendas
                     <br />
                     concluídas
                   </span>
-                  <span className="inline-flex items-center gap-0.5 rounded-full bg-[#EB5A1E] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                  <span className="inline-flex items-center gap-0.5 rounded-full bg-[#8C4A2F] px-2.5 py-0.5 text-[10px] font-bold text-[#F5EFE8]">
                     {ind.pecasPorVenda} pç
                     <ArrowUpRight className="veste-anim-nudge h-3 w-3" />
                   </span>
                 </div>
-                <p className="mt-4 text-3xl font-bold tracking-tight text-[#0B0B0C]">
+                <p className="mt-4 text-3xl font-bold tracking-tight text-[#231815]">
                   <RollingNumber valor={String(ind.numeroVendasConcluidas)} />
                 </p>
               </Link>
 
               <Link
                 href="/caixa"
-                className="veste-press veste-icon-trigger flex flex-col justify-between rounded-[22px] bg-[#F5F5F6] p-4 transition hover:bg-[#EFEFF1]"
+                className="veste-press veste-icon-trigger flex flex-col justify-between rounded-[22px] bg-[#EFE7DD] p-4 transition hover:bg-[#E7DDD0]"
               >
                 <div className="flex items-start justify-between gap-1">
-                  <span className="text-xs font-medium leading-tight text-[#64646C]">
+                  <span className="text-xs font-medium leading-tight text-[#6B5B53]">
                     Total
                     <br />
                     líquido
                   </span>
-                  <span className="rounded-full bg-[#0B0B0C] px-2.5 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="rounded-full bg-[#231815] px-2.5 py-0.5 text-[10px] font-semibold text-[#F5EFE8]">
                     Ticket {formatarReais(ind.ticketMedioCentavos)}
                   </span>
                 </div>
-                <p className="mt-4 text-xl font-bold tracking-tight text-[#0B0B0C] sm:text-2xl">
+                <p className="mt-4 text-xl font-bold tracking-tight text-[#231815] sm:text-2xl">
                   <RollingNumber valor={formatarReais(ind.vendasLiquidasCentavos)} />
                 </p>
               </Link>
@@ -471,16 +482,16 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
           <div className="flex flex-col gap-5 lg:col-span-7">
             {/* Topo direito: Dica 5 (Fotos em leque) + Botão Convidar + Gaveta + Tema */}
             <div
-              className="veste-card-enter flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#E4E4E7] bg-white px-4 py-2.5 shadow-[0_1px_4px_rgba(0,0,0,0.03)]"
+              className="veste-card-enter flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#E2D7CA] bg-[#FCF9F5] px-4 py-2.5 shadow-[0_1px_4px_rgba(35,24,21,0.03)]"
               style={{ "--enter-delay": "45ms" } as React.CSSProperties}
             >
               <div className="flex flex-wrap items-center gap-3">
                 <AvatarFan membros={dados.equipeResumo} />
                 <Link
                   href="/mais?secao=equipe"
-                  className="veste-press veste-icon-trigger btn-touch inline-flex items-center gap-1.5 rounded-full bg-[#0B0B0C] px-4 py-2 text-xs font-bold text-white hover:bg-[#232327]"
+                  className="veste-press veste-icon-trigger btn-touch inline-flex items-center gap-1.5 rounded-full bg-[#231815] px-4 py-2 text-xs font-bold text-[#F5EFE8] hover:bg-[#111010]"
                 >
-                  <Plus className="veste-anim-spin h-3.5 w-3.5 text-[#EB5A1E]" />
+                  <Plus className="veste-anim-spin h-3.5 w-3.5 text-[#B89768]" />
                   <span>Convidar</span>
                 </Link>
               </div>
@@ -489,9 +500,9 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                 {ind.esperadoCaixaCentavos !== null && (
                   <Link
                     href="/caixa"
-                    className="veste-press veste-icon-trigger btn-touch inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F6] px-3.5 py-2 text-xs font-bold text-[#0B0B0C] hover:bg-[#FFF1EB]"
+                    className="veste-press veste-icon-trigger btn-touch inline-flex items-center gap-1.5 rounded-full bg-[#EFE7DD] px-3.5 py-2 text-xs font-bold text-[#231815] hover:bg-[#E7DDD0]"
                   >
-                    <Wallet className="veste-anim-swing h-3.5 w-3.5 text-[#EB5A1E]" />
+                    <Wallet className="veste-anim-swing h-3.5 w-3.5 text-[#8C4A2F]" />
                     <span>
                       Gaveta:{" "}
                       <RollingNumber valor={formatarReais(ind.esperadoCaixaCentavos)} />
@@ -501,7 +512,7 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                 <Link
                   href="/caixa"
                   aria-label="Abrir turnos de caixa"
-                  className="veste-press veste-icon-trigger btn-touch flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#0B0B0C] hover:border-[#EB5A1E]"
+                  className="veste-press veste-icon-trigger btn-touch flex h-10 w-10 items-center justify-center rounded-full border border-[#E2D7CA] bg-[#FCF9F5] text-[#231815] hover:border-[#B89768]"
                 >
                   <Calendar className="veste-anim-bob h-4 w-4" />
                 </Link>
@@ -511,40 +522,40 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
               </div>
             </div>
 
-            {/* Índice de Disponibilidade & Giro (8 cols) + Dial Circular Preto (4 cols) */}
+            {/* Índice de Disponibilidade & Giro (8 cols) + Dial Obsidiana Noir (4 cols) */}
             <div
               className="veste-card-enter grid gap-5 sm:grid-cols-12"
               style={{ "--enter-delay": "85ms" } as React.CSSProperties}
             >
-              <section className="veste-card-lift flex flex-col justify-between rounded-[28px] border border-[#E4E4E7] bg-white p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] sm:col-span-8">
+              <section className="veste-card-lift flex flex-col justify-between rounded-[28px] border border-[#E2D7CA] bg-[#FCF9F5] p-5 shadow-[0_2px_10px_rgba(35,24,21,0.03)] sm:col-span-8">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-bold text-[#0B0B0C]">
+                    <h3 className="font-display text-lg font-medium text-[#231815]">
                       Índice de Disponibilidade &amp; Giro
                     </h3>
-                    <p className="text-xs text-[#64646C]">
+                    <p className="text-xs text-[#6B5B53]">
                       {ind.variantesDisponiveis} de {ind.totalVariantesAtivas} variações livres na arara
                     </p>
                   </div>
-                  <p className="text-2xl font-bold tracking-tight text-[#0B0B0C]">
+                  <p className="font-display text-2xl font-semibold tracking-tight text-[#231815]">
                     <RollingNumber valor={`${ind.disponibilidadeGradePct.toFixed(1)}%`} />
                   </p>
                 </div>
 
-                <div className="mt-4 rounded-2xl bg-[#F5F5F6] px-4 pb-3 pt-7">
+                <div className="mt-4 rounded-2xl bg-[#EFE7DD] px-4 pb-3 pt-7">
                   <div className="relative flex h-24 items-end justify-between gap-1.5">
                     {barrasRitmo.map((b) => (
                       <div key={b.idx} className="relative flex flex-1 flex-col items-center">
                         {b.ehHoje && (
-                          <span className="absolute -top-7 whitespace-nowrap rounded-full bg-[#0B0B0C] px-2.5 py-0.5 text-[10px] font-bold text-white shadow-sm">
+                          <span className="absolute -top-7 whitespace-nowrap rounded-full bg-[#231815] px-2.5 py-0.5 text-[10px] font-bold text-[#F5EFE8] shadow-sm">
                             {formatarDataCurta(dados.dataReferencia)}
                           </span>
                         )}
                         <div
                           className={`veste-bar-anim w-2.5 rounded-full ${
                             b.ehHoje
-                              ? "bg-[#EB5A1E] shadow-[0_4px_12px_rgba(235,90,30,0.35)]"
-                              : "bg-[#D4D4D8]"
+                              ? "bg-[#8C4A2F] shadow-[0_4px_12px_rgba(140,74,47,0.35)]"
+                              : "bg-[#C9BEB2]"
                           }`}
                           style={
                             {
@@ -560,30 +571,30 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
               </section>
 
               <section className="flex items-center justify-center sm:col-span-4">
-                <DialCircularEscuro
+                <DialCircularObsidiana
                   percentual={ind.disponibilidadeGradePct}
                   rotulo="Grade Ativa"
                 />
               </section>
             </div>
 
-            {/* Card Laranja de Destaque (5 cols) + Receita por Meio de Pagamento (7 cols) */}
+            {/* Card Espresso Couture de Destaque (5 cols) + Receita por Meio (7 cols) */}
             <div
               className="veste-card-enter grid gap-5 sm:grid-cols-12"
               style={{ "--enter-delay": "120ms" } as React.CSSProperties}
             >
-              <section className="veste-card-lift flex flex-col justify-between rounded-[28px] bg-[#EB5A1E] p-5 text-white shadow-[0_12px_28px_rgba(235,90,30,0.26)] sm:col-span-5">
+              <section className="risca-atelier-espresso veste-card-lift flex flex-col justify-between rounded-[28px] border border-[#B89768]/35 bg-[#231815] p-5 text-[#F5EFE8] shadow-[0_12px_28px_rgba(35,24,21,0.22)] sm:col-span-5">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                    <span className="font-arch rounded-full border border-[#B89768]/40 bg-[#111010] px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#B89768]">
                       {dados.reservaDestaque ? "Reserva ativa" : "Foco do balcão"}
                     </span>
-                    <Sparkles className="h-4 w-4 text-white/90" aria-hidden="true" />
+                    <Sparkles className="h-4 w-4 text-[#B89768]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-2 text-lg font-bold leading-snug">
+                  <h3 className="font-display mt-2 text-xl font-medium leading-snug text-[#F5EFE8]">
                     {dados.reservaDestaque ? dados.reservaDestaque.codigo_curto : "Tudo em ordem"}
                   </h3>
-                  <p className="text-xs text-white/85">
+                  <p className="text-xs text-[#C9BEB2]">
                     {dados.reservaDestaque
                       ? "Peça separada aguardando retirada"
                       : alertaDestaque?.titulo ?? "Sem pendências críticas agora"}
@@ -591,13 +602,13 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                 </div>
 
                 {!destaqueDispensado ? (
-                  <div className="mt-4 rounded-[22px] bg-white p-3.5 text-[#0B0B0C] shadow-md">
+                  <div className="mt-4 rounded-[22px] bg-[#FCF9F5] p-3.5 text-[#231815] shadow-md">
                     <div className="flex items-center gap-2">
                       <Link
                         href={
                           dados.reservaDestaque ? "/reservas" : alertaDestaque?.rota ?? "/vender"
                         }
-                        className="veste-press veste-icon-trigger btn-touch flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#EB5A1E] px-4 py-2 text-xs font-bold text-white hover:bg-[#D14A13]"
+                        className="veste-press veste-icon-trigger btn-touch flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#8C4A2F] px-4 py-2 text-xs font-bold text-[#F5EFE8] hover:bg-[#723A23]"
                       >
                         <Check className="veste-anim-bob h-3.5 w-3.5" />
                         <span>Atender</span>
@@ -606,16 +617,16 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                         type="button"
                         aria-label="Ocultar destaque"
                         onClick={() => setDestaqueDispensado(true)}
-                        className="veste-press flex h-11 w-11 items-center justify-center rounded-full border border-[#E4E4E7] text-[#64646C] hover:border-[#EB5A1E] hover:text-[#EB5A1E]"
+                        className="veste-press flex h-11 w-11 items-center justify-center rounded-full border border-[#E2D7CA] text-[#6B5B53] hover:border-[#B89768] hover:text-[#231815]"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </div>
-                    <div className="mt-3 rounded-xl bg-[#F5F5F6] px-3 py-2">
-                      <p className="truncate text-sm font-bold text-[#0B0B0C]">
+                    <div className="mt-3 rounded-xl bg-[#EFE7DD] px-3 py-2">
+                      <p className="truncate text-sm font-bold text-[#231815]">
                         {dados.reservaDestaque?.nome_contato ?? "Operação em dia"}
                       </p>
-                      <p className="truncate text-xs text-[#64646C]">
+                      <p className="truncate text-xs text-[#6B5B53]">
                         {dados.reservaDestaque?.observacoes ??
                           alertaDestaque?.detalhe ??
                           "Nenhuma pendência aberta"}
@@ -626,20 +637,20 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                   <button
                     type="button"
                     onClick={() => setDestaqueDispensado(false)}
-                    className="veste-press mt-4 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#EB5A1E]"
+                    className="veste-press mt-4 rounded-full bg-[#FCF9F5] px-4 py-2 text-xs font-bold text-[#231815]"
                   >
                     Mostrar novamente
                   </button>
                 )}
               </section>
 
-              <section className="veste-card-lift flex flex-col justify-between rounded-[28px] border border-[#E4E4E7] bg-white p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] sm:col-span-7">
+              <section className="veste-card-lift flex flex-col justify-between rounded-[28px] border border-[#E2D7CA] bg-[#FCF9F5] p-5 shadow-[0_2px_10px_rgba(35,24,21,0.03)] sm:col-span-7">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-xs font-semibold text-[#64646C]">
+                    <p className="font-arch text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6B5B53]">
                       Receita por Meio de Pagamento
                     </p>
-                    <p className="mt-1 text-3xl font-bold tracking-tight text-[#0B0B0C]">
+                    <p className="font-display mt-1 text-3xl font-semibold tracking-tight text-[#231815]">
                       <RollingNumber
                         valor={formatarReais(totalMeios || ind.vendasLiquidasCentavos)}
                       />
@@ -648,7 +659,7 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                   <Link
                     href="/mais?secao=relatorios"
                     aria-label="Ver relatórios financeiros"
-                    className="veste-press veste-icon-trigger btn-touch flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] text-[#0B0B0C] hover:border-[#EB5A1E]"
+                    className="veste-press veste-icon-trigger btn-touch flex h-10 w-10 items-center justify-center rounded-full border border-[#E2D7CA] text-[#231815] hover:border-[#B89768]"
                   >
                     <MoreHorizontal className="veste-anim-spin h-4 w-4" />
                   </Link>
@@ -665,13 +676,13 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                     const ehPrincipal = m.nome === maiorMeioNome && m.valorCentavos > 0;
                     return (
                       <div key={m.nome} className="flex flex-col items-center">
-                        <span className="tabular-nums mb-1.5 text-[11px] font-semibold text-[#64646C]">
+                        <span className="tabular-nums mb-1.5 text-[11px] font-semibold text-[#6B5B53]">
                           {pct}%
                         </span>
-                        <div className="relative flex h-24 w-full items-end overflow-hidden rounded-2xl bg-[#F5F5F6]">
+                        <div className="relative flex h-24 w-full items-end overflow-hidden rounded-2xl bg-[#EFE7DD]">
                           <div
                             className={`veste-bar-anim w-full rounded-2xl ${
-                              ehPrincipal ? "bg-[#EB5A1E]" : "bg-[#D4D4D8]"
+                              ehPrincipal ? "bg-[#231815]" : "bg-[#C9BEB2]"
                             }`}
                             style={
                               {
@@ -683,8 +694,8 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                           <span
                             className={`tabular-nums absolute left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[9px] font-bold shadow-sm ${
                               ehPrincipal
-                                ? "bg-[#0B0B0C] text-white"
-                                : "bg-[#EB5A1E] text-white"
+                                ? "bg-[#B89768] text-[#111010]"
+                                : "bg-[#8C4A2F] text-[#F5EFE8]"
                             }`}
                             style={{ bottom: `calc(${Math.min(68, alturaPct)}% - 10px)` }}
                           >
@@ -693,7 +704,7 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                               : formatarReais(m.valorCentavos).replace("R$ ", "")}
                           </span>
                         </div>
-                        <span className="mt-1.5 truncate text-[11px] font-semibold text-[#3E3E44]">
+                        <span className="mt-1.5 truncate text-[11px] font-semibold text-[#3B2D28]">
                           {m.nome}
                         </span>
                       </div>
@@ -712,15 +723,16 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
           className="veste-card-enter grid gap-5 lg:grid-cols-12"
           style={{ "--enter-delay": "155ms" } as React.CSSProperties}
         >
-          {/* Pilha de Notificações (Dica 6) + Lista Arrastar que Levanta / Check SVG / Apagar que Fecha (Dicas 4, 8, 10) */}
-          <section className="space-y-5 rounded-[28px] border border-[#E4E4E7] bg-white p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] lg:col-span-5">
+          <section className="space-y-5 rounded-[28px] border border-[#E2D7CA] bg-[#FCF9F5] p-5 shadow-[0_2px_10px_rgba(35,24,21,0.03)] lg:col-span-5">
             <NotificationStack itens={itensNotificacoes} />
 
-            <div className="border-t border-[#E4E4E7] pt-4">
+            <div className="border-t border-[#E2D7CA] pt-4">
               <div className="mb-2.5 flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-bold text-[#0B0B0C]">Prioridades do Turno</h3>
-                  <p className="text-[11px] text-[#64646C]">
+                  <h3 className="font-display text-base font-medium text-[#231815]">
+                    Prioridades do Turno
+                  </h3>
+                  <p className="text-[11px] text-[#6B5B53]">
                     Arraste para reordenar · toque no círculo para concluir
                   </p>
                 </div>
@@ -730,30 +742,29 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
             </div>
           </section>
 
-          {/* Direita (7 cols): Carrossel com Profundidade (Dica 9) + Rupturas com Arrastar pro Lado (Dicas 7 e 10) */}
-          <section className="space-y-5 rounded-[28px] border border-[#E4E4E7] bg-white p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] lg:col-span-7">
+          <section className="space-y-5 rounded-[28px] border border-[#E2D7CA] bg-[#FCF9F5] p-5 shadow-[0_2px_10px_rgba(35,24,21,0.03)] lg:col-span-7">
             <DepthPieceCarousel cards={cardsVitrine} />
 
-            <div className="border-t border-[#E4E4E7] pt-4">
+            <div className="border-t border-[#E2D7CA] pt-4">
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-[#0B0B0C]">
+                  <h3 className="font-display text-base font-medium text-[#231815]">
                     Ruptura e Reposição de Grade
                   </h3>
-                  <p className="text-[11px] text-[#64646C]">
+                  <p className="text-[11px] text-[#6B5B53]">
                     Arraste um cartão para a esquerda para repor ou dispensar o aviso
                   </p>
                 </div>
                 <Link
                   href="/estoque"
-                  className="veste-press btn-touch inline-flex items-center rounded-full bg-[#0B0B0C] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#232327]"
+                  className="veste-press btn-touch inline-flex items-center rounded-full bg-[#231815] px-3.5 py-1.5 text-xs font-bold text-[#F5EFE8] hover:bg-[#111010]"
                 >
                   Abrir grade
                 </Link>
               </div>
 
               {rupturasVisiveis.length === 0 ? (
-                <p className="rounded-2xl bg-[#F5F5F6] p-3 text-xs font-medium text-[#64646C]">
+                <p className="rounded-2xl bg-[#EFE7DD] p-3 text-xs font-medium text-[#6B5B53]">
                   Nenhuma ruptura pendente na visualização atual.
                 </p>
               ) : (
@@ -769,16 +780,16 @@ export function HojeClient({ sessao }: { sessao: ContextoSessao }) {
                         )
                       }
                     >
-                      <div className="rounded-2xl border border-[#E4E4E7] bg-[#F5F5F6] p-3 text-xs">
+                      <div className="rounded-2xl border border-[#E2D7CA] bg-[#EFE7DD] p-3 text-xs">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-[#0B0B0C]">{r.referencia}</span>
+                          <span className="font-bold text-[#231815]">{r.referencia}</span>
                           <StatusBadge
                             tipo={r.disponivel === 0 ? "erro" : "aviso"}
                             texto={r.disponivel === 0 ? "Esgotada" : `${r.disponivel} livre`}
                           />
                         </div>
-                        <p className="mt-1 truncate font-semibold text-[#0B0B0C]">{r.nome}</p>
-                        <p className="text-[#64646C]">
+                        <p className="mt-1 truncate font-semibold text-[#231815]">{r.nome}</p>
+                        <p className="text-[#6B5B53]">
                           {r.cor_nome} · Tam {r.tamanho}
                         </p>
                       </div>

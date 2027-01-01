@@ -1,32 +1,52 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   SISTEMA CROMÁTICO E TIPOGRÁFICO OFICIAL — BELLA VESTE (EDIÇÃO 2026)
+   Proporção oficial: 55% Marfim Atelier · 25% Espresso Couture ·
+   15% Greige Milano · 5% Champagne Sutil (+ acentos sazonais Blush & Conhaque)
+   ============================================================================ */
 :root {
-  --bg-canvas: #ECECEC;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F5F5F6;
-  --border-soft: #E4E4E7;
-  --border-strong: #D4D4D8;
-  --ink-primary: #0B0B0C;
-  --ink-secondary: #64646C;
-  --ink-muted: #8E8E96;
-  --accent-700: #D14A13;
-  --accent-600: #EB5A1E;
-  --accent-50: #FFF1EB;
+  --bv-espresso: #231815;
+  --bv-obsidiana: #111010;
+  --bv-marfim: #F5EFE8;
+  --bv-papel: #FCF9F5;
+  --bv-marfim-quente: #EFE7DD;
+  --bv-greige: #C9BEB2;
+  --bv-greige-soft: #E2D7CA;
+  --bv-champagne: #B89768;
+  --bv-blush: #D8B8AE;
+  --bv-conhaque: #8C4A2F;
+  --bv-conhaque-dark: #723A23;
+  --bv-ink-secondary: #6B5B53;
+  --bv-ink-muted: #8A7A70;
+
+  --bg-canvas: var(--bv-marfim);
+  --bg-surface: var(--bv-papel);
+  --bg-subtle: var(--bv-marfim-quente);
+  --border-soft: var(--bv-greige-soft);
+  --border-strong: var(--bv-greige);
+  --ink-primary: var(--bv-espresso);
+  --ink-secondary: var(--bv-ink-secondary);
+  --ink-muted: var(--bv-ink-muted);
+  --accent-700: var(--bv-conhaque-dark);
+  --accent-600: var(--bv-conhaque);
+  --accent-50: #F4EBE2;
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
-/* Dica 1 do vídeo: Modo escuro que espalha via View Transitions API */
+/* Dica 1: Modo escuro expansivo fiel às versões Negativa (Marfim/Espresso) e Foil (Champagne/Obsidiana) */
 html.dark {
-  --bg-canvas: #101013;
-  --bg-surface: #1A1A1F;
-  --bg-subtle: #24242B;
-  --border-soft: #2E2E37;
-  --border-strong: #3E3E4A;
-  --ink-primary: #F5F5F7;
-  --ink-secondary: #A1A1AA;
-  --ink-muted: #71717A;
+  --bg-canvas: #111010;
+  --bg-surface: #231815;
+  --bg-subtle: #2D201B;
+  --border-soft: #3D2E27;
+  --border-strong: #534036;
+  --ink-primary: #F5EFE8;
+  --ink-secondary: #C9BEB2;
+  --ink-muted: #9E8E82;
   color-scheme: dark;
 }
 
@@ -66,44 +86,95 @@ body {
   transition: background-color 220ms ease, color 220ms ease;
 }
 
-/* Adaptação automática das classes claras para o Modo Escuro Expansivo mantendo o Laranja #EB5A1E */
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+.font-arch {
+  font-family: var(--font-arch), var(--font-sans), sans-serif;
+}
+
+/* Padrão auxiliar oficial Risca Atelier (Prancha 11) em baixa opacidade sem ruído */
+.risca-atelier-marfim {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 22px,
+    rgba(201, 190, 178, 0.22) 22px,
+    rgba(201, 190, 178, 0.22) 24px
+  );
+}
+
+.risca-atelier-espresso {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 22px,
+    rgba(184, 151, 104, 0.08) 22px,
+    rgba(184, 151, 104, 0.08) 24px
+  );
+}
+
+/* Alternância limpa de logos entre modo Marfim (claro) e Espresso (escuro) */
+.bv-only-dark {
+  display: none;
+}
+
+html.dark .bv-only-light {
+  display: none;
+}
+
+html.dark .bv-only-dark {
+  display: inline-block;
+}
+
+/* Adaptação automática das superfícies claras para o Modo Escuro Espresso/Obsidiana */
 html.dark body,
-html.dark .bg-\[\#ECECEC\] {
-  background-color: #101013 !important;
-  color: #F5F5F7 !important;
+html.dark .bg-\[\#F5EFE8\] {
+  background-color: #111010 !important;
+  color: #F5EFE8 !important;
 }
 
-html.dark .bg-white {
-  background-color: #1A1A1F !important;
-  color: #F5F5F7;
+html.dark .bg-white,
+html.dark .bg-\[\#FCF9F5\] {
+  background-color: #231815 !important;
+  color: #F5EFE8;
 }
 
-html.dark .bg-\[\#F5F5F6\],
-html.dark .bg-\[\#F8F8FA\] {
-  background-color: #24242B !important;
+html.dark .bg-\[\#EFE7DD\],
+html.dark .bg-\[\#F4EBE2\],
+html.dark .bg-\[\#F8F3EC\] {
+  background-color: #2D201B !important;
 }
 
-html.dark .border-\[\#E4E4E7\],
-html.dark .border-\[\#EFEFF1\],
-html.dark .border-\[\#EAEAEF\],
-html.dark .border-\[\#D4D4D8\] {
-  border-color: #2F2F38 !important;
+html.dark .border-\[\#E2D7CA\],
+html.dark .border-\[\#E6DDD3\],
+html.dark .border-\[\#C9BEB2\] {
+  border-color: #3D2E27 !important;
 }
 
-html.dark .text-\[\#0B0B0C\],
-html.dark .text-\[\#2A2A2E\],
-html.dark .text-\[\#3E3E44\] {
-  color: #F5F5F7 !important;
+html.dark .text-\[\#231815\],
+html.dark .text-\[\#111010\],
+html.dark .text-\[\#3B2D28\] {
+  color: #F5EFE8 !important;
 }
 
-html.dark .text-\[\#64646C\],
-html.dark .text-\[\#45454C\] {
-  color: #A1A1AA !important;
+html.dark .text-\[\#6B5B53\],
+html.dark .text-\[\#5A4B44\] {
+  color: #C9BEB2 !important;
+}
+
+html.dark .text-\[\#8C4A2F\] {
+  color: #D8B8AE !important;
 }
 
 html.dark .keep-light {
   background-color: #FFFFFF !important;
-  color: #111827 !important;
+  color: #231815 !important;
+}
+
+html.dark .keep-light * {
+  color: #231815;
 }
 
 .tabular-nums {
@@ -111,7 +182,7 @@ html.dark .keep-light {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-600);
+  outline: 2px solid var(--bv-champagne);
   outline-offset: 2px;
 }
 
@@ -242,7 +313,6 @@ textarea {
   animation: veste-particle-burst 520ms var(--ease-out) forwards;
 }
 
-/* Botões táteis e ícones animados com pointer gating (apenas hover real) */
 .veste-press {
   transition: transform 140ms var(--ease-out), background-color 160ms ease, box-shadow 180ms ease;
 }
@@ -269,7 +339,7 @@ textarea {
   }
   .veste-card-lift:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(11, 11, 12, 0.07);
+    box-shadow: 0 10px 26px rgba(35, 24, 21, 0.08);
   }
 }
 
@@ -277,7 +347,7 @@ textarea {
   transition: transform 180ms var(--ease-out);
 }
 
-/* Dica 10: Apagar que fecha (colapso suave em vermelho) */
+/* Dica 10: Apagar que fecha */
 .veste-collapse-row {
   display: grid;
   grid-template-rows: 1fr;
@@ -294,7 +364,6 @@ textarea {
   overflow: hidden;
 }
 
-/* Reduced motion obrigatório: remove movimento espacial e preserva opacidade/legibilidade */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-new(root),
   .veste-card-enter,
@@ -323,6 +392,6 @@ textarea {
   }
   body {
     background: #ffffff !important;
-    color: #111827 !important;
+    color: #231815 !important;
   }
 }

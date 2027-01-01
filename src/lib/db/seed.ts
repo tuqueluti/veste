@@ -149,7 +149,7 @@ export async function semearTreinamento(
          assinatura_vence_em, limite_desconto_vendedor_bps, limite_desconto_caixa_bps,
          limite_diferenca_caixa_centavos, prazo_troca_dias, onboarding_passo, onboarding_concluido
        ) VALUES
-       ($1, 'Veste Boutique Araranguá Ltda (Treinamento)', 'Veste • Araranguá', '00.000.000/0001-01', 'Araranguá', 'SC', 'treinamento', 'boutique', 'teste', ($3::date + INTERVAL '30 days')::date, 500, 1000, 1000, 30, 5, TRUE),
+       ($1, 'Bella Veste Moda Feminina & Masculina Ltda (Treinamento)', 'Bella Veste • Araranguá', '00.000.000/0001-01', 'Araranguá', 'SC', 'treinamento', 'boutique', 'teste', ($3::date + INTERVAL '30 days')::date, 500, 1000, 1000, 30, 5, TRUE),
        ($2, 'Casa Atlântico Moda Ltda (Treinamento)', 'Casa Atlântico', '00.000.000/0001-02', 'Criciúma', 'SC', 'treinamento', 'boutique', 'ativa', ($3::date + INTERVAL '30 days')::date, 500, 1000, 1000, 30, 6, TRUE)
        ON CONFLICT (id) DO NOTHING`,
       [emp1, emp2, hoje]

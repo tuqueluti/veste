@@ -1,30 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Bodoni_Moda, Jost, Lato } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jost = Jost({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-arch",
+  display: "swap",
+});
+
+const lato = Lato({
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Veste • Gestão e Balcão para Loja de Roupas",
+  title: "Bella Veste • Moda Feminina & Masculina — Gestão e Balcão",
   description:
-    "Sistema de frente de caixa, grade de moda, reservas, trocas e fechamento de caixa para boutiques.",
+    "Bella Veste — Moda Feminina & Masculina. Estilo, conforto e elegância no atendimento de balcão, grade de peças, reservas, trocas e fechamento de caixa.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#EB5A1E",
+  themeColor: "#231815",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={jakarta.variable}>
-      <body className="min-h-screen bg-[#ECECEC] text-[#0B0B0C] antialiased">
+    <html lang="pt-BR" className={`${lato.variable} ${bodoni.variable} ${jost.variable}`}>
+      <body className="min-h-screen bg-[#F5EFE8] text-[#231815] antialiased">
         {children}
       </body>
     </html>
