@@ -317,7 +317,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
         <button
           type="button"
           onClick={() => setModalNovo(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-[#630FFF] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#762BFF]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#EB5A1E] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#D14A13]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Cadastrar peça em grade</span>
@@ -343,7 +343,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
         >
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/70"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64646C]"
               aria-hidden="true"
             />
             <input
@@ -351,41 +351,41 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Pesquisar por referência (CJ101), peça, cor, tamanho ou barras (0078912345601)..."
-              className="w-full rounded-xl border border-white/25 bg-[#251B4C] pl-10 pr-4 text-sm"
+              className="w-full rounded-xl border border-[#D4D4D8] bg-white pl-10 pr-4 text-sm"
             />
           </div>
           <button
             type="submit"
-            className="rounded-full bg-[#630FFF] px-4 text-sm font-semibold text-white"
+            className="rounded-full bg-[#0B0B0C] px-4 text-sm font-semibold text-white"
           >
             Filtrar
           </button>
         </form>
 
         {carregando ? (
-          <p className="py-10 text-center text-sm text-white/70">Carregando grade de estoque...</p>
+          <p className="py-10 text-center text-sm text-[#64646C]">Carregando grade de estoque...</p>
         ) : (
           <div className="space-y-4">
             {modelos.map((m) => (
               <section
                 key={m.referencia}
-                className="overflow-hidden rounded-[24px] bg-[#251B4C] shadow-[0_1px_4px_rgba(0,0,0,0.04)]"
+                className="overflow-hidden rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 bg-[#140E2B] px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#F5F5F6] px-4 py-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md bg-[#630FFF] px-2 py-0.5 text-xs font-bold text-white">
+                      <span className="rounded-md bg-[#0B0B0C] px-2 py-0.5 text-xs font-bold text-white">
                         {m.referencia}
                       </span>
-                      <h2 className="text-base font-bold text-white">{m.nome}</h2>
+                      <h2 className="text-base font-bold text-[#0B0B0C]">{m.nome}</h2>
                       <StatusBadge tipo="neutro" texto={m.categoria} />
                     </div>
-                    <p className="mt-0.5 text-xs text-white/70">
+                    <p className="mt-0.5 text-xs text-[#64646C]">
                       {m.totalFisico} na loja · {m.totalDisponivel} disponíveis
                       {m.totalDefeituosa > 0 ? ` · ${m.totalDefeituosa} em quarentena` : ""}
                     </p>
                   </div>
-                  <p className="tabular-nums text-base font-bold text-[#38D9F5]">
+                  <p className="tabular-nums text-base font-bold text-[#EB5A1E]">
                     {formatarReais(m.precoCentavos)}
                   </p>
                 </div>
@@ -394,8 +394,8 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[540px] border-collapse text-left text-xs">
                     <thead>
-                      <tr className="border-b border-white/15 bg-[#251B4C] text-white/70">
-                        <th className="sticky left-0 bg-[#251B4C] px-4 py-2.5 font-semibold">
+                      <tr className="border-b border-[#E4E4E7] bg-white text-[#64646C]">
+                        <th className="sticky left-0 bg-white px-4 py-2.5 font-semibold">
                           Cor / Tamanho
                         </th>
                         {m.tamanhos.map((tam) => (
@@ -410,8 +410,8 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                       {m.cores.map((cor) => {
                         let totalCor = 0;
                         return (
-                          <tr key={cor} className="border-b border-white/10 last:border-b-0">
-                            <td className="sticky left-0 bg-[#251B4C] px-4 py-3 font-semibold text-white">
+                          <tr key={cor} className="border-b border-[#EAEAEF] last:border-b-0">
+                            <td className="sticky left-0 bg-white px-4 py-3 font-semibold text-[#0B0B0C]">
                               {cor}
                             </td>
                             {m.tamanhos.map((tam) => {
@@ -420,7 +420,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                                 return (
                                   <td
                                     key={tam}
-                                    className="px-3 py-3 text-center text-white/40"
+                                    className="px-3 py-3 text-center text-[#9AA1A8]"
                                   >
                                     —
                                   </td>
@@ -429,29 +429,29 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                               totalCor += cel.fisicaApta;
                               return (
                                 <td key={tam} className="px-2 py-2 text-center">
-                                  <div className="inline-flex flex-col items-center gap-1 rounded-xl border border-white/15 bg-[#140E2B] px-2.5 py-1.5">
+                                  <div className="inline-flex flex-col items-center gap-1 rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] px-2.5 py-1.5">
                                     <span
                                       className={`tabular-nums text-sm font-bold ${
-                                        cel.disponivel > 0 ? "text-white" : "text-[#FDA4AF]"
+                                        cel.disponivel > 0 ? "text-[#0B0B0C]" : "text-[#991B1B]"
                                       }`}
                                     >
                                       {cel.disponivel}
                                     </span>
-                                    <span className="text-[10px] text-white/70">
+                                    <span className="text-[10px] text-[#64646C]">
                                       {cel.fisicaApta} loja
                                       {cel.reservada > 0 ? ` · ${cel.reservada} sep` : ""}
                                       {cel.comCliente > 0 ? ` · ${cel.comCliente} cond` : ""}
                                     </span>
                                     {cel.defeituosa > 0 && (
                                       <div className="flex items-center gap-1">
-                                        <span className="rounded bg-[#4A1428] px-1.5 py-0.5 text-[10px] font-bold text-[#FDA4AF]">
+                                        <span className="rounded bg-[#FDF0EE] px-1.5 py-0.5 text-[10px] font-bold text-[#991B1B]">
                                           {cel.defeituosa} quarentena
                                         </span>
                                         <button
                                           type="button"
                                           title="Liberar 1 peça da quarentena"
                                           onClick={() => liberarQuarentena(cel, "liberar_venda")}
-                                          className="min-h-[26px] rounded border border-white/25 bg-[#251B4C] px-1.5 text-[10px] font-semibold"
+                                          className="min-h-[26px] rounded border border-[#D4D4D8] bg-white px-1.5 text-[10px] font-semibold"
                                         >
                                           Liberar
                                         </button>
@@ -462,7 +462,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                                         type="button"
                                         title="Visualizar etiqueta Code 128"
                                         onClick={() => abrirEtiqueta(cel)}
-                                        className="min-h-[28px] rounded-md border border-white/15 bg-[#251B4C] p-1 text-white/90 hover:border-[#630FFF]"
+                                        className="min-h-[28px] rounded-md border border-[#E4E4E7] bg-white p-1 text-[#3E3E44] hover:border-[#EB5A1E]"
                                       >
                                         <Barcode className="h-3.5 w-3.5" />
                                       </button>
@@ -470,7 +470,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                                         type="button"
                                         title="Ver movimentações"
                                         onClick={() => abrirMovimentos(cel)}
-                                        className="min-h-[28px] rounded-md border border-white/15 bg-[#251B4C] p-1 text-white/90 hover:border-[#630FFF]"
+                                        className="min-h-[28px] rounded-md border border-[#E4E4E7] bg-white p-1 text-[#3E3E44] hover:border-[#EB5A1E]"
                                       >
                                         <History className="h-3.5 w-3.5" />
                                       </button>
@@ -486,7 +486,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                                             motivo: "",
                                           })
                                         }
-                                        className="min-h-[28px] rounded-md border border-white/15 bg-[#251B4C] p-1 text-white/90 hover:border-[#630FFF]"
+                                        className="min-h-[28px] rounded-md border border-[#E4E4E7] bg-white p-1 text-[#3E3E44] hover:border-[#EB5A1E]"
                                       >
                                         <Tag className="h-3.5 w-3.5" />
                                       </button>
@@ -495,7 +495,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                                 </td>
                               );
                             })}
-                            <td className="tabular-nums px-4 py-3 text-right font-bold text-white">
+                            <td className="tabular-nums px-4 py-3 text-right font-bold text-[#0B0B0C]">
                               {totalCor}
                             </td>
                           </tr>
@@ -516,11 +516,11 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
           role="dialog"
           aria-modal="true"
           aria-label="Cadastrar peça em grade"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
           <form
             onSubmit={salvarNovoModelo}
-            className="max-h-[92vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-2xl bg-[#251B4C] p-5"
+            className="max-h-[92vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-2xl bg-white p-5"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold">Cadastrar peça com grade</h3>
@@ -537,7 +537,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                   value={refInput}
                   onChange={(e) => setRefInput(e.target.value)}
                   placeholder="Ex.: CJ105"
-                  className="w-full rounded-xl border border-white/25 px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -547,7 +547,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                   value={nomeInput}
                   onChange={(e) => setNomeInput(e.target.value)}
                   placeholder="Ex.: Calça Alfaiataria Reta"
-                  className="w-full rounded-xl border border-white/25 px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
               <div>
@@ -556,7 +556,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                   required
                   value={precoInput}
                   onChange={(e) => setPrecoInput(e.target.value)}
-                  className="tabular-nums w-full rounded-xl border border-white/25 px-3 text-sm"
+                  className="tabular-nums w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
               <div>
@@ -564,7 +564,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                 <input
                   value={custoInput}
                   onChange={(e) => setCustoInput(e.target.value)}
-                  className="tabular-nums w-full rounded-xl border border-white/25 px-3 text-sm"
+                  className="tabular-nums w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
               <div>
@@ -572,7 +572,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                 <select
                   value={categoriaInput}
                   onChange={(e) => setCategoriaInput(e.target.value)}
-                  className="w-full rounded-xl border border-white/25 bg-[#251B4C] px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-sm"
                 >
                   {["Calças", "Blusas", "Saias", "Vestidos", "Casacos", "Básicos"].map((c) => (
                     <option key={c} value={c}>
@@ -589,7 +589,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                 <input
                   value={coresTexto}
                   onChange={(e) => setCoresTexto(e.target.value)}
-                  className="w-full rounded-xl border border-white/25 px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
               <div>
@@ -597,7 +597,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                 <select
                   value={gradeEscolhida}
                   onChange={(e) => setGradeEscolhida(e.target.value)}
-                  className="w-full rounded-xl border border-white/25 bg-[#251B4C] px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-sm"
                 >
                   {Object.keys(TAMANHOS_PADRAO).map((g) => (
                     <option key={g} value={g}>
@@ -609,10 +609,10 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
             </div>
 
             {/* Planilha de entrada rápida por célula */}
-            <div className="overflow-x-auto rounded-xl border border-white/15">
+            <div className="overflow-x-auto rounded-xl border border-[#E4E4E7]">
               <table className="w-full border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#140E2B]">
+                  <tr className="bg-[#F5F5F6]">
                     <th className="px-3 py-2 text-left font-semibold">Cor</th>
                     {tamanhosForm.map((t) => (
                       <th key={t} className="px-2 py-2 text-center font-bold">
@@ -623,7 +623,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                 </thead>
                 <tbody>
                   {coresForm.map((cor) => (
-                    <tr key={cor} className="border-t border-white/15">
+                    <tr key={cor} className="border-t border-[#E4E4E7]">
                       <td className="px-3 py-2 font-semibold">{cor}</td>
                       {tamanhosForm.map((tam) => (
                         <td key={tam} className="p-1.5 text-center">
@@ -637,7 +637,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                                 [`${cor}::${tam}`]: Math.max(0, parseInt(e.target.value || "0", 10)),
                               }))
                             }
-                            className="tabular-nums w-14 rounded-lg border border-white/25 text-center text-sm"
+                            className="tabular-nums w-14 rounded-lg border border-[#D4D4D8] text-center text-sm"
                           />
                         </td>
                       ))}
@@ -647,7 +647,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
               </table>
             </div>
 
-            <details className="rounded-xl border border-white/15 bg-[#140E2B] p-3">
+            <details className="rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3">
               <summary className="cursor-pointer text-xs font-semibold">
                 Mais detalhes (NCM fiscal)
               </summary>
@@ -656,18 +656,18 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                 <input
                   value={ncmInput}
                   onChange={(e) => setNcmInput(e.target.value)}
-                  className="w-full rounded-lg border border-white/25 bg-[#251B4C] px-3 text-xs"
+                  className="w-full rounded-lg border border-[#D4D4D8] bg-white px-3 text-xs"
                 />
               </div>
             </details>
 
             <div className="flex items-center justify-between pt-2">
-              <p className="tabular-nums text-sm font-bold text-white">
+              <p className="tabular-nums text-sm font-bold text-[#0B0B0C]">
                 Total a abrir no estoque: {totalPecasForm} peça(s)
               </p>
               <button
                 type="submit"
-                className="rounded-full bg-[#630FFF] px-5 py-3 text-sm font-bold text-white"
+                className="rounded-full bg-[#EB5A1E] px-5 py-3 text-sm font-bold text-white"
               >
                 Salvar grade e abrir estoque
               </button>
@@ -682,24 +682,24 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
           role="dialog"
           aria-modal="true"
           aria-label="Prévia da etiqueta"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <div className="w-full max-w-sm rounded-2xl bg-[#251B4C] p-5">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-base font-bold">Prévia da etiqueta (Code 128)</h3>
               <button type="button" onClick={() => setEtiquetaModal(null)} className="p-2">
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="rounded-xl border-2 border-dashed border-[#D4D4D8] bg-white p-4 text-center text-[#111827]">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
+            <div className="keep-light rounded-xl border-2 border-dashed border-[#D4D4D8] bg-white p-4 text-center">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#64646C]">
                 {sessao.empresaNome}
               </p>
-              <p className="mt-0.5 text-sm font-bold text-[#111827]">{etiquetaModal.nome}</p>
-              <p className="text-xs text-[#52525B]">
+              <p className="mt-0.5 text-sm font-bold text-[#0B0B0C]">{etiquetaModal.nome}</p>
+              <p className="text-xs text-[#64646C]">
                 {etiquetaModal.cor_nome} · Tam {etiquetaModal.tamanho}
               </p>
-              <p className="tabular-nums my-2 text-lg font-bold text-[#630FFF]">
+              <p className="tabular-nums my-2 text-lg font-bold text-[#EB5A1E]">
                 {formatarReais(etiquetaModal.precoCentavos)}
               </p>
               <div
@@ -710,7 +710,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#630FFF] py-3 text-sm font-bold text-white"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white"
             >
               <Printer className="h-4 w-4" />
               <span>Imprimir etiqueta de teste</span>
@@ -725,16 +725,16 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
           role="dialog"
           aria-modal="true"
           aria-label="Linha do tempo de movimentações"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#251B4C] p-5">
+          <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-5">
             <div className="mb-3 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold">
                   {movModal.variante.modeloNome} ({movModal.variante.corNome} ·{" "}
                   {movModal.variante.tamanho})
                 </h3>
-                <p className="text-xs text-white/70">
+                <p className="text-xs text-[#64646C]">
                   Código interno: {movModal.variante.codigoInterno}
                 </p>
               </div>
@@ -746,18 +746,18 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
               {movModal.movimentos.map((mv) => (
                 <div
                   key={mv.id}
-                  className="rounded-xl border border-white/15 bg-[#140E2B] p-3 text-xs"
+                  className="rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold uppercase text-[#38D9F5]">
+                    <span className="font-bold uppercase text-[#EB5A1E]">
                       {mv.natureza.replace(/_/g, " ")}
                     </span>
                     <span className="tabular-nums font-semibold">
                       Saldo: {mv.saldo_anterior} → {mv.saldo_final} (qtd {mv.quantidade})
                     </span>
                   </div>
-                  <p className="mt-1 text-white">{mv.motivo}</p>
-                  <p className="mt-0.5 text-[11px] text-white/70">
+                  <p className="mt-1 text-[#0B0B0C]">{mv.motivo}</p>
+                  <p className="mt-0.5 text-[11px] text-[#64646C]">
                     {mv.autor_nome} · {formatarDataHoraLocal(mv.criado_em)}
                   </p>
                 </div>
@@ -773,16 +773,16 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
           role="dialog"
           aria-modal="true"
           aria-label="Alterar preço da peça"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <form onSubmit={salvarAlteracaoPreco} className="w-full max-w-md space-y-3 rounded-2xl bg-[#251B4C] p-5">
+          <form onSubmit={salvarAlteracaoPreco} className="w-full max-w-md space-y-3 rounded-2xl bg-white p-5">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold">Alterar preço cadastrado</h3>
               <button type="button" onClick={() => setPrecoModal(null)} className="p-2">
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="text-xs text-white/70">
+            <p className="text-xs text-[#64646C]">
               {precoModal.variante.modeloNome} ({precoModal.variante.corNome} ·{" "}
               {precoModal.variante.tamanho}) — atual{" "}
               {formatarReais(precoModal.variante.precoCentavos)}
@@ -793,7 +793,7 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                 required
                 value={precoModal.novoPreco}
                 onChange={(e) => setPrecoModal({ ...precoModal, novoPreco: e.target.value })}
-                className="tabular-nums w-full rounded-xl border border-white/25 px-3 text-sm"
+                className="tabular-nums w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
               />
             </div>
             <div>
@@ -803,16 +803,16 @@ export function EstoqueClient({ sessao }: { sessao: ContextoSessao }) {
                 value={precoModal.motivo}
                 onChange={(e) => setPrecoModal({ ...precoModal, motivo: e.target.value })}
                 placeholder="Ex.: Nova tabela de coleção"
-                className="w-full rounded-xl border border-white/25 px-3 text-sm"
+                className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
               />
             </div>
-            <div className="flex items-center gap-2 rounded-xl bg-[#3F2A10] p-2.5 text-xs text-[#FCD34D]">
+            <div className="flex items-center gap-2 rounded-xl bg-[#FEF5E7] p-2.5 text-xs text-[#92400E]">
               <ShieldAlert className="h-4 w-4 shrink-0" />
               <span>Requer perfil de gerente ou proprietário. Vendas antigas não são alteradas.</span>
             </div>
             <button
               type="submit"
-              className="w-full rounded-full bg-[#630FFF] py-3 text-sm font-bold text-white"
+              className="w-full rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white"
             >
               Confirmar novo preço
             </button>

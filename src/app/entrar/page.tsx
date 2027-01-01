@@ -9,40 +9,36 @@ import {
   ArrowRight,
   UserCheck,
   ShieldCheck,
+  Crown,
 } from "lucide-react";
 import { apiFetch, ErroApiCliente } from "@/lib/client/api";
-import { BannerFeedback, PearEyebrow } from "@/components/UiPrimitives";
+import { BannerFeedback } from "@/components/UiPrimitives";
 
 const PERFIS_TREINAMENTO = [
   {
     nome: "Juliana Costa",
     papel: "Caixa • Abre em Vender",
     email: "juliana@vesteararangua.exemplo",
-    iniciais: "JC",
   },
   {
     nome: "Bia Oliveira",
     papel: "Vendedora • Abre em Vender",
     email: "bia@vesteararangua.exemplo",
-    iniciais: "BO",
   },
   {
     nome: "Rafaela Souza",
     papel: "Gerente • Abre em Hoje",
     email: "rafaela@vesteararangua.exemplo",
-    iniciais: "RS",
   },
   {
     nome: "Camila Mendes",
     papel: "Proprietária • Acesso completo",
     email: "camila@vesteararangua.exemplo",
-    iniciais: "CM",
   },
   {
     nome: "Lucas Cardoso",
     papel: "Estoquista • Abre em Estoque",
     email: "lucas@vesteararangua.exemplo",
-    iniciais: "LC",
   },
 ];
 
@@ -80,219 +76,188 @@ export default function EntrarPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#1C1539] text-white">
-      {/* Faixa superior roxa elétrica contínua */}
-      <div className="bg-[#630FFF] px-4 py-2 text-center text-xs font-medium text-white">
-        Veste • Ambiente de demonstração e treinamento • Araranguá, SC • Sem cobrança ou emissão fiscal real
+    <div className="min-h-screen bg-[#ECECEC] text-[#0B0B0C]">
+      <div className="bg-[#0B0B0C] px-4 py-2 text-center text-xs font-medium text-white">
+        Veste • Ambiente local de demonstração e treinamento • Araranguá, SC • Sem cobrança ou emissão fiscal real
       </div>
 
-      {/* HERO NO ESTILO EXATO DO PEAR.APP (Gradiente radial + base rounded-b-[42px]) */}
-      <section className="pear-hero-bg rounded-b-[42px] pb-14 pt-6 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
-        <div className="mx-auto max-w-[1360px] px-5 lg:px-12">
-          {/* Topbar estilo Pear */}
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-            <span className="font-display text-3xl text-[#F4F3F1]">Veste</span>
-
-            <div className="pear-nav-shadow hidden items-center gap-1 rounded-full border border-white/10 bg-[#110B24] p-1 md:flex">
-              <span className="pear-glow rounded-full bg-[#630FFF] px-4 py-1.5 text-xs font-semibold text-white">
-                Balcão
-              </span>
-              <span className="px-4 py-1.5 text-xs font-medium text-white/75">Grade de Moda</span>
-              <span className="px-4 py-1.5 text-xs font-medium text-white/75">Trocas &amp; Reservas</span>
-              <span className="px-4 py-1.5 text-xs font-medium text-white/75">Caixa &amp; SC Fiscal</span>
-            </div>
-
-            <button
-              type="button"
-              disabled={carregando}
-              onClick={() => fazerLogin(undefined, "juliana@vesteararangua.exemplo", false)}
-              className="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#630FFF] transition hover:bg-[#40077C] hover:text-white"
-            >
-              Entrar no Balcão
-            </button>
-          </div>
-
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            {/* Coluna Editorial Esquerda (Headline gigante em Hedvig Letters Serif + CTAs Pear) */}
-            <div className="space-y-6 lg:col-span-7">
-              <PearEyebrow texto="Boutique & Frente de Caixa • Araranguá/SC" />
-
-              <h1
-                className="font-display text-4xl leading-[1.05] text-[#F4F3F1] sm:text-6xl lg:text-[72px]"
-                style={{ textShadow: "0 0 12px rgba(0,0,0,0.18)" }}
-              >
-                Veja como sua loja está indo, todos os dias.
-              </h1>
-
-              <p
-                className="max-w-xl text-base leading-relaxed text-white/90 sm:text-lg"
-                style={{ textShadow: "0 0 10px rgba(0,0,0,0.28)" }}
-              >
-                Consulte cor e tamanho no 40 em segundos, separe peças enquanto a cliente vai ao banco,
-                faça trocas exatas em centavos e confira a gaveta sem dor de cabeça.
-              </p>
-
-              {/* Par de CTAs idênticos ao Pear (.btn-light + .btn-outline-light) */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  disabled={carregando}
-                  onClick={() => fazerLogin(undefined, "juliana@vesteararangua.exemplo", false)}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[#630FFF] shadow-md transition hover:bg-[#40077C] hover:text-white"
-                >
-                  <FlaskConical className="h-4 w-4" aria-hidden="true" />
-                  <span>Experimentar com peças fictícias</span>
-                </button>
-
-                <button
-                  type="button"
-                  disabled={carregando}
-                  onClick={() => fazerLogin(undefined, "camila@vesteararangua.exemplo", true)}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-transparent px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#630FFF]"
-                >
-                  <Store className="h-4 w-4" aria-hidden="true" />
-                  <span>Configurar minha loja</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Coluna Direita: Card de Login escuro (#110B24) com estilo do mockup do app Pear */}
-            <div className="lg:col-span-5">
-              <div className="rounded-[34px] border border-white/15 bg-[#110B24]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
-                <div className="mb-5 flex items-center justify-between">
-                  <div>
-                    <PearEyebrow texto="Acesso individual" />
-                    <h2 className="font-display mt-1 text-2xl text-[#F4F3F1]">
-                      Entrar na sua conta
-                    </h2>
-                  </div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#1C1539]">
-                    <Lock className="h-4 w-4 text-[#ED2BFE]" aria-hidden="true" />
-                  </div>
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 py-8 lg:grid-cols-12 lg:py-12">
+        {/* Coluna Bento Esquerda */}
+        <section className="space-y-4 lg:col-span-7">
+          <div className="rounded-[28px] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+            <div className="flex items-center justify-between">
+              <div className="inline-flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B0B0C] text-xl font-bold text-[#EB5A1E]">
+                  V
                 </div>
-
-                {erro && (
-                  <div className="mb-4">
-                    <BannerFeedback tipo="erro" titulo={erro.mensagem} detalhe={erro.proximaAcao} />
-                  </div>
-                )}
-
-                <form onSubmit={fazerLogin} className="space-y-4">
-                  <div>
-                    <label htmlFor="email" className="mb-1.5 block text-xs font-semibold text-white/85">
-                      E-mail
-                    </label>
-                    <input
-                      id="email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        setModo("login");
-                      }}
-                      placeholder="voce@sualoja.com.br"
-                      className="w-full rounded-full border border-white/15 bg-[#F4F3F1] px-4 py-3 text-sm font-medium text-[#1C1539] placeholder:text-[#1C1539]/50"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="senha" className="mb-1.5 block text-xs font-semibold text-white/85">
-                      Senha
-                    </label>
-                    <input
-                      id="senha"
-                      type="password"
-                      required
-                      value={senha}
-                      onChange={(e) => {
-                        setSenha(e.target.value);
-                        setModo("login");
-                      }}
-                      className="w-full rounded-full border border-white/15 bg-[#F4F3F1] px-4 py-3 text-sm font-medium text-[#1C1539]"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={carregando}
-                    className="pear-glow flex w-full items-center justify-center gap-2 rounded-full bg-[#630FFF] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#762BFF] disabled:opacity-60"
-                  >
-                    <span>{carregando ? "Entrando..." : "Entrar no sistema"}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </form>
-
-                <p className="mt-4 text-xs text-white/65">
-                  {modo === "escolha"
-                    ? "Ambiente isolado por empresa (PostgreSQL RLS). Senha padrão de treinamento: Veste@2026 · PIN gerência: 4321."
-                    : "Sessão protegida com revogação imediata ao sair do turno."}
-                </p>
+                <div>
+                  <h1 className="text-2xl font-bold tracking-tight">Veste</h1>
+                  <p className="text-xs text-[#64646C]">
+                    Balcão e estoque em grade para loja de roupas
+                  </p>
+                </div>
               </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F6] px-3 py-1.5 text-xs font-semibold text-[#0B0B0C]">
+                <Crown className="h-3.5 w-3.5 text-[#EB5A1E]" />
+                <span>Araranguá • SC</span>
+              </span>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Seção "Equipe de Treinamento" inspirada nos cards pill da seção Team do Pear */}
-      <section className="mx-auto max-w-[1360px] px-5 py-10 lg:px-12">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <PearEyebrow texto="Perfis prontos para testar" />
-            <h2 className="font-display mt-1 text-3xl text-[#F4F3F1]">
-              Escolha uma função da loja
+            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#0B0B0C]">
+              Respostas imediatas no primeiro dia de loja.
             </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#64646C]">
+              Consulte cor e tamanho em segundos, separe peças enquanto a cliente vai ao banco,
+              resolva trocas com diferença exata em centavos e confira a gaveta no fechamento.
+            </p>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                disabled={carregando}
+                onClick={() => fazerLogin(undefined, "juliana@vesteararangua.exemplo", false)}
+                className="flex flex-col items-start gap-2 rounded-[24px] bg-[#EB5A1E] p-5 text-left text-white shadow-sm transition hover:bg-[#D14A13]"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
+                  <FlaskConical className="h-5 w-5 text-white" aria-hidden="true" />
+                </div>
+                <span className="text-base font-bold">Experimentar com peças fictícias</span>
+                <span className="text-xs text-white/90">
+                  Entrar no caixa de treinamento de Araranguá com grades, reservas e turno aberto.
+                </span>
+              </button>
+
+              <button
+                type="button"
+                disabled={carregando}
+                onClick={() => fazerLogin(undefined, "camila@vesteararangua.exemplo", true)}
+                className="flex flex-col items-start gap-2 rounded-[24px] bg-[#0B0B0C] p-5 text-left text-white shadow-sm transition hover:bg-[#232327]"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
+                  <Store className="h-5 w-5 text-[#EB5A1E]" aria-hidden="true" />
+                </div>
+                <span className="text-base font-bold">Configurar minha loja</span>
+                <span className="text-xs text-[#C7C7CE]">
+                  Assistente em 6 passos: dados da loja, equipe, grades, primeira peça e fiscal SC.
+                </span>
+              </button>
+            </div>
           </div>
-          <span className="rounded-full border border-white/15 bg-[#40077C] px-4 py-1.5 text-xs font-semibold text-white">
-            Senha padrão: Veste@2026 · PIN gerência: 4321
-          </span>
-        </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {PERFIS_TREINAMENTO.map((p) => (
-            <button
-              key={p.email}
-              type="button"
-              disabled={carregando}
-              onClick={() => fazerLogin(undefined, p.email, false)}
-              className="group flex items-center justify-between gap-3 rounded-full border border-white/15 bg-[#251B4C] p-2.5 pr-4 text-left transition hover:border-[#630FFF] hover:bg-[#40077C]"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-black text-sm font-bold text-white ring-2 ring-[#630FFF] group-hover:ring-[#ED2BFE]">
-                  {p.iniciais}
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-white">{p.nome}</p>
-                  <p className="truncate text-xs text-white/75">{p.papel}</p>
-                </div>
-              </div>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#630FFF] text-white transition group-hover:bg-white group-hover:text-[#630FFF]">
-                <UserCheck className="h-4 w-4" aria-hidden="true" />
+          <div className="rounded-[28px] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#64646C]">
+                Acesso rápido por perfil (Treinamento • Senha: Veste@2026)
+              </p>
+              <span className="rounded-full bg-[#F5F5F6] px-2.5 py-0.5 text-xs font-semibold text-[#0B0B0C]">
+                PIN gerência: 4321
               </span>
-            </button>
-          ))}
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {PERFIS_TREINAMENTO.map((p) => (
+                <button
+                  key={p.email}
+                  type="button"
+                  disabled={carregando}
+                  onClick={() => fazerLogin(undefined, p.email, false)}
+                  className="flex items-center justify-between rounded-2xl bg-[#F5F5F6] px-3.5 py-2.5 text-left transition hover:bg-[#FFF1EB]"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-[#0B0B0C]">{p.nome}</p>
+                    <p className="truncate text-xs text-[#64646C]">{p.papel}</p>
+                  </div>
+                  <UserCheck className="h-4 w-4 shrink-0 text-[#EB5A1E]" aria-hidden="true" />
+                </button>
+              ))}
+              <button
+                type="button"
+                disabled={carregando}
+                onClick={() => fazerLogin(undefined, "suporte@veste.plataforma", false)}
+                className="flex items-center justify-between rounded-2xl bg-[#F5F5F6] px-3.5 py-2.5 text-left transition hover:bg-[#EAEAEF]"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-[#0B0B0C]">Suporte Plataforma</p>
+                  <p className="truncate text-xs text-[#64646C]">Painel técnico sem vendas</p>
+                </div>
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#0B0B0C]" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </section>
 
-          <button
-            type="button"
-            disabled={carregando}
-            onClick={() => fazerLogin(undefined, "suporte@veste.plataforma", false)}
-            className="group flex items-center justify-between gap-3 rounded-full border border-white/15 bg-[#110B24] p-2.5 pr-4 text-left transition hover:border-[#630FFF] hover:bg-[#40077C]"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-black text-sm font-bold text-white ring-2 ring-white/30">
-                SP
+        {/* Formulário de login Bento Direita */}
+        <section className="flex flex-col justify-between rounded-[28px] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.03)] lg:col-span-5">
+          <div>
+            <div className="mb-5 flex items-center justify-between">
+              <div>
+                <h3 className="text-xl font-bold tracking-tight">Entrar com sua conta</h3>
+                <p className="text-xs text-[#64646C]">Cada pessoa usa seu próprio acesso individual</p>
               </div>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-white">Suporte Plataforma</p>
-                <p className="truncate text-xs text-white/70">Painel técnico sem vendas</p>
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F5F6]">
+                <Lock className="h-4 w-4 text-[#0B0B0C]" aria-hidden="true" />
               </div>
             </div>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition group-hover:bg-white group-hover:text-[#630FFF]">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            </span>
-          </button>
-        </div>
-      </section>
+
+            {erro && (
+              <div className="mb-4">
+                <BannerFeedback tipo="erro" titulo={erro.mensagem} detalhe={erro.proximaAcao} />
+              </div>
+            )}
+
+            <form onSubmit={fazerLogin} className="space-y-4">
+              <div>
+                <label htmlFor="email" className="mb-1.5 block text-xs font-bold text-[#3E3E44]">
+                  E-mail
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setModo("login");
+                  }}
+                  placeholder="voce@sualoja.com.br"
+                  className="w-full rounded-2xl border border-[#E4E4E7] bg-[#F8F8FA] px-4 py-3 text-sm text-[#0B0B0C]"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="senha" className="mb-1.5 block text-xs font-bold text-[#3E3E44]">
+                  Senha
+                </label>
+                <input
+                  id="senha"
+                  type="password"
+                  required
+                  value={senha}
+                  onChange={(e) => {
+                    setSenha(e.target.value);
+                    setModo("login");
+                  }}
+                  className="w-full rounded-2xl border border-[#E4E4E7] bg-[#F8F8FA] px-4 py-3 text-sm text-[#0B0B0C]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={carregando}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#EB5A1E] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#D14A13] disabled:opacity-60"
+              >
+                <span>{carregando ? "Entrando..." : "Entrar no sistema"}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </form>
+          </div>
+
+          <div className="mt-6 rounded-2xl bg-[#F5F5F6] p-4 text-xs leading-relaxed text-[#64646C]">
+            {modo === "escolha"
+              ? "Os dados de treinamento ficam isolados em PostgreSQL próprio e nunca viram lançamentos reais."
+              : "Sessão protegida com cookie HttpOnly e revogação imediata ao sair do turno."}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

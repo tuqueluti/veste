@@ -1,23 +1,52 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-sans), "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif), "Hedvig Letters Serif", Georgia, serif;
+:root {
+  --bg-canvas: #ECECEC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F5F5F6;
+  --border-soft: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --ink-primary: #0B0B0C;
+  --ink-secondary: #64646C;
+  --ink-muted: #8E8E96;
+  --accent-700: #D14A13;
+  --accent-600: #EB5A1E;
+  --accent-50: #FFF1EB;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
-:root {
-  --pear-primary: #630FFF;
-  --pear-primary-hover: #762BFF;
-  --pear-supporting: #40077C;
-  --pear-bg: #1C1539;
-  --pear-surface: #251B4C;
-  --pear-surface-alt: #140E2B;
-  --pear-ink: #110B24;
-  --pear-warm: #F4F3F1;
-  --pear-pink: #FF00B4;
-  --pear-magenta: #ED2BFE;
-  --pear-cyan: #38D9F5;
-  --pear-border: rgba(255, 255, 255, 0.14);
+/* Dica 1 do vídeo: Modo escuro que espalha via View Transitions API */
+html.dark {
+  --bg-canvas: #101013;
+  --bg-surface: #1A1A1F;
+  --bg-subtle: #24242B;
+  --border-soft: #2E2E37;
+  --border-strong: #3E3E4A;
+  --ink-primary: #F5F5F7;
+  --ink-secondary: #A1A1AA;
+  --ink-muted: #71717A;
+  color-scheme: dark;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: veste-theme-spread 560ms var(--ease-out) both;
+}
+
+@keyframes veste-theme-spread {
+  from {
+    clip-path: circle(0px at var(--theme-x, 40px) var(--theme-y, 40px));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 40px) var(--theme-y, 40px));
+  }
 }
 
 * {
@@ -28,50 +57,64 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--pear-bg);
-  color: #ffffff;
-  font-family: var(--font-sans), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   max-width: 100vw;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
-.font-display {
-  font-family: var(--font-serif), "Hedvig Letters Serif", Georgia, serif;
-  font-weight: 400;
+/* Adaptação automática das classes claras para o Modo Escuro Expansivo mantendo o Laranja #EB5A1E */
+html.dark body,
+html.dark .bg-\[\#ECECEC\] {
+  background-color: #101013 !important;
+  color: #F5F5F7 !important;
 }
 
-.pear-hero-bg {
-  background: radial-gradient(
-    162.11% 141.42% at 100% 0%,
-    #630FFF 0%,
-    #6520D0 22%,
-    #40077C 56%,
-    #2E0E5B 100%
-  );
+html.dark .bg-white {
+  background-color: #1A1A1F !important;
+  color: #F5F5F7;
 }
 
-.pear-glow {
-  box-shadow:
-    0 0 14px 1px rgba(99, 15, 255, 0.5),
-    0 0 28px 2px rgba(99, 15, 255, 0.28);
+html.dark .bg-\[\#F5F5F6\],
+html.dark .bg-\[\#F8F8FA\] {
+  background-color: #24242B !important;
 }
 
-.pear-nav-shadow {
-  box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+html.dark .border-\[\#E4E4E7\],
+html.dark .border-\[\#EFEFF1\],
+html.dark .border-\[\#EAEAEF\],
+html.dark .border-\[\#D4D4D8\] {
+  border-color: #2F2F38 !important;
+}
+
+html.dark .text-\[\#0B0B0C\],
+html.dark .text-\[\#2A2A2E\],
+html.dark .text-\[\#3E3E44\] {
+  color: #F5F5F7 !important;
+}
+
+html.dark .text-\[\#64646C\],
+html.dark .text-\[\#45454C\] {
+  color: #A1A1AA !important;
+}
+
+html.dark .keep-light {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Foco de teclado de alto contraste (ciano Pear --ring) */
 :focus-visible {
-  outline: 2px solid #38D9F5;
+  outline: 2px solid var(--accent-600);
   outline-offset: 2px;
 }
 
-/* Alvos táteis mínimos acessíveis */
 button,
 [role="button"],
 a.btn-touch,
@@ -81,10 +124,197 @@ textarea {
   min-height: 44px;
 }
 
-/* Contraste padrão de selects nativos no tema escuro */
-select option {
-  background-color: #1C1539;
-  color: #ffffff;
+/* ============================================================================
+   COREOGRAFIA DO DASHBOARD & MICRO-ANIMAÇÕES DOS ÍCONES (GPU transform/opacity)
+   ============================================================================ */
+
+@keyframes veste-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes veste-bar-rise {
+  from {
+    transform: scaleY(0.12);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes veste-gauge-pop {
+  from {
+    opacity: 0.15;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes veste-check-circle {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes veste-check-mark {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes veste-particle-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--px, 12px), var(--py, -12px)) scale(0.2);
+  }
+}
+
+@keyframes veste-icon-swing {
+  0% { transform: rotate(0deg) scale(1); }
+  30% { transform: rotate(-12deg) scale(1.1); }
+  65% { transform: rotate(8deg) scale(1.06); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes veste-icon-bob {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-3px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes veste-icon-spin-soft {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(90deg) scale(1.08); }
+}
+
+.veste-card-enter {
+  animation: veste-enter-up 420ms var(--ease-out) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.veste-bar-anim {
+  transform-origin: bottom center;
+  animation: veste-bar-rise 520ms var(--ease-out) both;
+  animation-delay: var(--bar-delay, 0ms);
+}
+
+.veste-gauge-block {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: veste-gauge-pop 380ms var(--ease-spring) both;
+  animation-delay: var(--seg-delay, 0ms);
+}
+
+.veste-check-circle {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: veste-check-circle 380ms var(--ease-out) forwards;
+}
+
+.veste-check-mark {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: veste-check-mark 280ms var(--ease-out) 190ms forwards;
+}
+
+.veste-particle {
+  animation: veste-particle-burst 520ms var(--ease-out) forwards;
+}
+
+/* Botões táteis e ícones animados com pointer gating (apenas hover real) */
+.veste-press {
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, box-shadow 180ms ease;
+}
+
+.veste-press:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .veste-icon-trigger:hover .veste-anim-swing {
+    animation: veste-icon-swing 420ms var(--ease-out);
+  }
+  .veste-icon-trigger:hover .veste-anim-bob {
+    animation: veste-icon-bob 340ms var(--ease-out);
+  }
+  .veste-icon-trigger:hover .veste-anim-spin {
+    animation: veste-icon-spin-soft 380ms var(--ease-out);
+  }
+  .veste-icon-trigger:hover .veste-anim-nudge {
+    transform: translateX(3px);
+  }
+  .veste-card-lift {
+    transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  }
+  .veste-card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(11, 11, 12, 0.07);
+  }
+}
+
+.veste-anim-nudge {
+  transition: transform 180ms var(--ease-out);
+}
+
+/* Dica 10: Apagar que fecha (colapso suave em vermelho) */
+.veste-collapse-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 280ms var(--ease-out), opacity 220ms ease, transform 240ms var(--ease-out);
+}
+
+.veste-collapse-row[data-closing="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.veste-collapse-inner {
+  overflow: hidden;
+}
+
+/* Reduced motion obrigatório: remove movimento espacial e preserva opacidade/legibilidade */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root),
+  .veste-card-enter,
+  .veste-bar-anim,
+  .veste-gauge-block,
+  .veste-particle,
+  .veste-icon-trigger:hover .veste-anim-swing,
+  .veste-icon-trigger:hover .veste-anim-bob,
+  .veste-icon-trigger:hover .veste-anim-spin {
+    animation: none !important;
+    transition: opacity 150ms ease !important;
+  }
+  .veste-check-circle,
+  .veste-check-mark {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .veste-card-lift:hover {
+    transform: none !important;
+  }
 }
 
 @media print {

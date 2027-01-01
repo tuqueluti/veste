@@ -55,7 +55,7 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
       acoesCabecalho={
         <Link
           href="/vender"
-          className="btn-touch inline-flex items-center rounded-xl border border-white/25 bg-[#251B4C] px-3.5 py-2 text-xs font-bold"
+          className="btn-touch inline-flex items-center rounded-xl border border-[#D4D4D8] bg-white px-3.5 py-2 text-xs font-bold"
         >
           Continuar depois
         </Link>
@@ -70,7 +70,7 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
               type="button"
               onClick={() => setPasso(idx + 1)}
               className={`h-2.5 min-h-[10px] rounded-full transition ${
-                idx + 1 <= passo ? "bg-[#630FFF]" : "bg-white/20"
+                idx + 1 <= passo ? "bg-[#EB5A1E]" : "bg-[#DDD9D0]"
               }`}
               title={titulo}
             />
@@ -79,8 +79,8 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
 
         {feedback && <BannerFeedback tipo="info" titulo={feedback} />}
 
-        <section className="rounded-[24px] bg-[#251B4C] shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-6">
-          <h2 className="text-lg font-bold text-white">{PASSOS[passo - 1]}</h2>
+        <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-6">
+          <h2 className="text-lg font-bold text-[#0B0B0C]">{PASSOS[passo - 1]}</h2>
 
           {passo === 1 && (
             <div className="mt-4 space-y-3">
@@ -89,7 +89,7 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
                 <input
                   value={nomeLoja}
                   onChange={(e) => setNomeLoja(e.target.value)}
-                  className="w-full rounded-xl border border-white/25 px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -98,7 +98,7 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
                   <input
                     value={cidade}
                     onChange={(e) => setCidade(e.target.value)}
-                    className="w-full rounded-xl border border-white/25 px-3 text-sm"
+                    className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -106,18 +106,18 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
                   <input
                     disabled
                     value="BRL (R$) · America/Sao_Paulo"
-                    className="w-full rounded-xl border border-white/15 bg-[#140E2B] px-3 text-sm text-white/70"
+                    className="w-full rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] px-3 text-sm text-[#64646C]"
                   />
                 </div>
               </div>
-              <p className="text-xs text-white/70">
+              <p className="text-xs text-[#64646C]">
                 Dados fiscais completos (IE, CSC e certificado) ficam protegidos no fluxo de habilitação fiscal.
               </p>
             </div>
           )}
 
           {passo === 2 && (
-            <div className="mt-4 space-y-3 text-sm text-white/90">
+            <div className="mt-4 space-y-3 text-sm text-[#3E3E44]">
               <p>Cada pessoa da loja deve usar seu próprio login com permissões claras:</p>
               <ul className="list-disc space-y-1 pl-5 text-xs">
                 <li><strong>Vendedor:</strong> busca grade, cliente mínimo, sacola e reserva.</li>
@@ -126,7 +126,7 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
               </ul>
               <Link
                 href="/mais?secao=equipe"
-                className="btn-touch inline-flex items-center gap-1.5 rounded-xl bg-[#40077C] px-4 py-2 text-xs font-bold text-white"
+                className="btn-touch inline-flex items-center gap-1.5 rounded-xl bg-[#FFF1EB] px-4 py-2 text-xs font-bold text-[#D14A13]"
               >
                 Abrir cadastro de equipe e convites
               </Link>
@@ -145,7 +145,7 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
                   max={50}
                   value={limiteDesc}
                   onChange={(e) => setLimiteDesc(Number(e.target.value))}
-                  className="w-full rounded-xl border border-white/25 px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
               <div>
@@ -158,25 +158,25 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
                   max={180}
                   value={prazoTroca}
                   onChange={(e) => setPrazoTroca(Number(e.target.value))}
-                  className="w-full rounded-xl border border-white/25 px-3 text-sm"
+                  className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
                 />
               </div>
-              <p className="sm:col-span-2 text-xs text-white/70">
+              <p className="sm:col-span-2 text-xs text-[#64646C]">
                 Grades PP–XGG, numérica 36–46, calçados e tamanho único já estão prontas para uso.
               </p>
             </div>
           )}
 
           {passo === 4 && (
-            <div className="mt-4 space-y-3 text-xs text-white/90">
+            <div className="mt-4 space-y-3 text-xs text-[#3E3E44]">
               <p>
                 Você pode cadastrar sua primeira peça em grade (com prévia de etiqueta Code 128) ou importar uma planilha CSV sem alterar o estoque antes de conferir a prévia.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Link href="/estoque" className="btn-touch inline-flex items-center rounded-full bg-[#630FFF] px-4 py-2 font-bold text-white">
+                <Link href="/estoque" className="btn-touch inline-flex items-center rounded-full bg-[#EB5A1E] px-4 py-2 font-bold text-white">
                   Cadastrar peça em grade
                 </Link>
-                <Link href="/mais?secao=compras" className="btn-touch inline-flex items-center rounded-xl border border-white/25 px-4 py-2 font-bold">
+                <Link href="/mais?secao=compras" className="btn-touch inline-flex items-center rounded-xl border border-[#D4D4D8] px-4 py-2 font-bold">
                   Importar planilha CSV
                 </Link>
               </div>
@@ -184,14 +184,14 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
           )}
 
           {passo === 5 && (
-            <div className="mt-4 space-y-3 text-xs text-white/90">
+            <div className="mt-4 space-y-3 text-xs text-[#3E3E44]">
               <p>Roteiro sugerido de 3 minutos em ambiente de treinamento:</p>
               <ol className="list-decimal space-y-1.5 pl-5">
                 <li>Em <strong>Vender</strong>, digite <code>CJ101-AZ-40</code> e finalize uma venda combinada (Pix + Dinheiro).</li>
                 <li>Em <strong>Vendas</strong>, faça uma troca de tamanho e confira o cálculo automático no rodapé.</li>
                 <li>Em <strong>Caixa</strong>, confira as notas e feche o turno.</li>
               </ol>
-              <Link href="/vender" className="btn-touch inline-flex items-center rounded-full bg-[#630FFF] px-4 py-2 font-bold text-white">
+              <Link href="/vender" className="btn-touch inline-flex items-center rounded-full bg-[#EB5A1E] px-4 py-2 font-bold text-white">
                 Praticar venda guiada agora
               </Link>
             </div>
@@ -199,7 +199,7 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
 
           {passo === 6 && (
             <div className="mt-4 space-y-2.5 text-xs">
-              <p className="text-white/70">
+              <p className="text-[#64646C]">
                 Apenas o que depende de validação externa permanece bloqueado. O restante já funciona normalmente.
               </p>
               {[
@@ -211,28 +211,28 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
               ].map((req) => (
                 <div
                   key={req.nome}
-                  className="flex items-center justify-between rounded-xl border border-white/15 bg-[#140E2B] px-3 py-2.5"
+                  className="flex items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] px-3 py-2.5"
                 >
                   <div className="flex items-center gap-2">
                     {req.ok ? (
-                      <CheckCircle2 className="h-4 w-4 text-[#6EE7B7]" />
+                      <CheckCircle2 className="h-4 w-4 text-[#166534]" />
                     ) : (
-                      <Clock className="h-4 w-4 text-[#FCD34D]" />
+                      <Clock className="h-4 w-4 text-[#92400E]" />
                     )}
                     <span className="font-semibold">{req.nome}</span>
                   </div>
-                  <span className="font-bold text-white/70">{req.st}</span>
+                  <span className="font-bold text-[#64646C]">{req.st}</span>
                 </div>
               ))}
             </div>
           )}
 
-          <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
+          <div className="mt-6 flex items-center justify-between border-t border-[#E4E4E7] pt-4">
             <button
               type="button"
               disabled={passo === 1}
               onClick={() => setPasso(Math.max(1, passo - 1))}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 px-4 py-2.5 text-xs font-bold disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4D4D8] px-4 py-2.5 text-xs font-bold disabled:opacity-40"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Voltar</span>
@@ -241,7 +241,7 @@ export function OnboardingClient({ sessao }: { sessao: ContextoSessao }) {
             <button
               type="button"
               onClick={salvarPasso}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#630FFF] px-5 py-2.5 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#EB5A1E] px-5 py-2.5 text-xs font-bold text-white"
             >
               <span>{passo < 6 ? "Salvar e avançar" : "Concluir configuração"}</span>
               <ArrowRight className="h-4 w-4" />

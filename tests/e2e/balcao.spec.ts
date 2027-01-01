@@ -78,11 +78,12 @@ test.describe("Veste — Testes de Ponta a Ponta no Balcão", () => {
     await expect(page.getByText(/Caixa fechado! Esperado R\$ 242,82/i)).toBeVisible();
     await page.screenshot({ path: "test-results/verificacao-desktop-caixa.png" });
 
-    // 6. Confere o novo Painel Hoje no layout Pear
+    // 6. Confere o Painel Hoje no layout laranja Bento animado
     await page.getByRole("link", { name: "Hoje", exact: true }).click();
     await expect(page).toHaveURL(/\/hoje/);
     await expect(page.getByText("Resumo de Vendas")).toBeVisible();
-    await page.screenshot({ path: "test-results/verificacao-desktop-hoje.png" });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: "test-results/verificacao-desktop-hoje.png", fullPage: true });
   });
 
   test("Celular 390×844 e 320px: duas colunas, faixa fixa de sacola e zero rolagem horizontal", async ({

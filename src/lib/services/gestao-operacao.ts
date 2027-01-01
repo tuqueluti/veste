@@ -473,6 +473,29 @@ export async function obterPainelHoje(db: VesteDatabase, sessao: ContextoSessao)
        ORDER BY 1 ASC`
     );
 
+    const vitrineRes = await tx.query<{
+      id: string;
+      referencia: string;
+      nome: string;
+      categoria: string;
+      preco_base_centavos: string;
+      foto_principal: string | null;
+      total_disponivel: string;
+    }>(
+      `SELECT m.id, m.referencia, m.nome, m.categoria,
+              m.preco_base_centavos::text AS preco_base_centavos,
+              m.foto_principal,
+              COALESCE(SUM(GREATEST(0, COALESCE(s.fisica_apta, 0) - COALESCE(s.reservada, 0) - COALESCE(s.bloqueada, 0))), 0)::text AS total_disponivel
+       FROM modelos m
+       LEFT JOIN variantes v ON v.empresa_id = m.empresa_id AND v.modelo_id = m.id AND v.ativa = TRUE
+       LEFT JOIN saldos_estoque s ON s.empresa_id = v.empresa_id AND s.variante_id = v.id AND s.loja_id = $1 AND s.local_id = $2
+       WHERE m.situacao = 'ativo'
+       GROUP BY m.id, m.referencia, m.nome, m.categoria, m.preco_base_centavos, m.foto_principal
+       ORDER BY m.referencia ASC
+       LIMIT 6`,
+      [sessao.lojaId, sessao.localPadraoId]
+    );
+
     return {
       dataReferencia: hoje,
       indicadores: {
@@ -501,6 +524,15 @@ export async function obterPainelHoje(db: VesteDatabase, sessao: ContextoSessao)
       vendasPorDia: vendasSemanaRes.rows.map((r) => ({
         dia: r.dia,
         totalCentavos: Number(r.total),
+      })),
+      vitrinePecas: vitrineRes.rows.map((p) => ({
+        id: p.id,
+        referencia: p.referencia,
+        nome: p.nome,
+        categoria: p.categoria,
+        precoCentavos: Number(p.preco_base_centavos),
+        fotoUrl: p.foto_principal || "/pecas/blusa-trico.svg",
+        totalDisponivel: Number(p.total_disponivel),
       })),
       alertas,
       rupturas: rupturas.rows,
