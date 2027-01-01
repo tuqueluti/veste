@@ -208,17 +208,17 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
         )}
 
         {carregando ? (
-          <p className="py-10 text-center text-sm text-[#64646C]">Carregando situação do caixa...</p>
+          <p className="py-10 text-center text-sm text-white/70">Carregando situação do caixa...</p>
         ) : !turno ? (
           <form
             onSubmit={abrirNovoTurno}
-            className="max-w-md space-y-4 rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-6"
+            className="max-w-md space-y-4 rounded-[24px] bg-[#251B4C] shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-6"
           >
             <div className="flex items-center gap-2">
-              <Wallet className="h-5 w-5 text-[#EB5A1E]" />
+              <Wallet className="h-5 w-5 text-[#38D9F5]" />
               <h2 className="text-lg font-bold">Abrir turno de caixa</h2>
             </div>
-            <p className="text-xs text-[#64646C]">
+            <p className="text-xs text-white/70">
               Informe o dinheiro físico que começa na gaveta (fundo de troco).
             </p>
             <div>
@@ -227,12 +227,12 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                 required
                 value={fundoInput}
                 onChange={(e) => setFundoInput(e.target.value)}
-                className="tabular-nums w-full rounded-xl border border-[#D4D4D8] px-3 text-base font-bold"
+                className="tabular-nums w-full rounded-xl border border-white/25 px-3 text-base font-bold"
               />
             </div>
             <button
               type="submit"
-              className="w-full rounded-full bg-[#EB5A1E] py-3 text-sm font-bold text-white hover:bg-[#D14A13]"
+              className="w-full rounded-full bg-white py-3 text-sm font-bold text-[#630FFF] transition hover:bg-[#630FFF] hover:text-white"
             >
               Abrir caixa agora
             </button>
@@ -249,11 +249,11 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                 />
               )}
 
-              <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
+              <section className="rounded-[24px] bg-[#251B4C] shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
                 <div className="mb-3 flex items-center justify-between">
                   <div>
                     <h2 className="text-base font-bold">Turno aberto</h2>
-                    <p className="text-xs text-[#64646C]">
+                    <p className="text-xs text-white/70">
                       Operador: {turno.operadorNome} · Data {formatarDataCurta(turno.dataReferencia)}
                     </p>
                   </div>
@@ -261,40 +261,40 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                 </div>
 
                 {/* Detalhamento da gaveta (Pergunta 4: Por que o dinheiro está diferente?) */}
-                <dl className="space-y-2 rounded-xl bg-[#F5F5F6] p-3.5 text-xs">
+                <dl className="space-y-2 rounded-xl bg-[#140E2B] p-3.5 text-xs">
                   <div className="flex justify-between">
-                    <dt className="text-[#64646C]">(+) Fundo de abertura</dt>
+                    <dt className="text-white/70">(+) Fundo de abertura</dt>
                     <dd className="tabular-nums font-semibold">
                       {formatarReais(turno.fundoAberturaCentavos)}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#64646C]">(+) Vendas líquidas em espécie</dt>
+                    <dt className="text-white/70">(+) Vendas líquidas em espécie</dt>
                     <dd className="tabular-nums font-semibold">
                       {formatarReais(turno.vendasEspecieLiquidoCentavos)}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#64646C]">(+) Suprimentos</dt>
+                    <dt className="text-white/70">(+) Suprimentos</dt>
                     <dd className="tabular-nums font-semibold">
                       {formatarReais(turno.suprimentosCentavos)}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#64646C]">(-) Sangrias e despesas</dt>
-                    <dd className="tabular-nums font-semibold text-[#991B1B]">
+                    <dt className="text-white/70">(-) Sangrias e despesas</dt>
+                    <dd className="tabular-nums font-semibold text-[#FDA4AF]">
                       -{formatarReais(turno.sangriasCentavos + turno.despesasGavetaCentavos)}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#64646C]">(-) Devoluções em dinheiro</dt>
-                    <dd className="tabular-nums font-semibold text-[#991B1B]">
+                    <dt className="text-white/70">(-) Devoluções em dinheiro</dt>
+                    <dd className="tabular-nums font-semibold text-[#FDA4AF]">
                       -{formatarReais(turno.devolucoesEspecieCentavos)}
                     </dd>
                   </div>
-                  <div className="flex justify-between border-t border-[#E4E4E7] pt-2 text-sm font-bold">
+                  <div className="flex justify-between border-t border-white/15 pt-2 text-sm font-bold">
                     <dt>Esperado em dinheiro na gaveta</dt>
-                    <dd className="tabular-nums text-[#EB5A1E]">
+                    <dd className="tabular-nums text-[#38D9F5]">
                       {podeVerEsperado && turno.esperadoEspecieCentavos !== null
                         ? formatarReais(turno.esperadoEspecieCentavos)
                         : "Contagem cega (revelado ao enviar)"}
@@ -304,7 +304,7 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
 
                 {/* Outros meios separados — recebível de cartão/Pix não é gaveta */}
                 <div className="mt-4">
-                  <p className="mb-2 text-xs font-bold text-[#3E3E44]">
+                  <p className="mb-2 text-xs font-bold text-white/90">
                     Outros meios no turno (separados da gaveta)
                   </p>
                   <div className="grid grid-cols-2 gap-2 text-xs">
@@ -313,9 +313,9 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                       .map(([meio, val]) => (
                         <div
                           key={meio}
-                          className="flex justify-between rounded-lg border border-[#E4E4E7] px-2.5 py-1.5"
+                          className="flex justify-between rounded-lg border border-white/15 px-2.5 py-1.5"
                         >
-                          <span className="capitalize text-[#64646C]">
+                          <span className="capitalize text-white/70">
                             {meio.replace(/_/g, " ")}
                           </span>
                           <span className="tabular-nums font-semibold">{formatarReais(val)}</span>
@@ -328,7 +328,7 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
               {/* Suprimento / Sangria / Despesa */}
               <form
                 onSubmit={lancarMovimento}
-                className="space-y-3 rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5"
+                className="space-y-3 rounded-[24px] bg-[#251B4C] shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5"
               >
                 <h3 className="text-sm font-bold">Reforçar ou retirar da gaveta</h3>
                 <div className="grid grid-cols-3 gap-2">
@@ -337,8 +337,8 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                     onClick={() => setEventoTipo("suprimento")}
                     className={`flex items-center justify-center gap-1 rounded-xl border py-2 text-xs font-bold ${
                       eventoTipo === "suprimento"
-                        ? "border-[#EB5A1E] bg-[#FFF1EB] text-[#D14A13]"
-                        : "border-[#D4D4D8]"
+                        ? "border-[#630FFF] bg-[#40077C] text-white"
+                        : "border-white/25"
                     }`}
                   >
                     <ArrowUpCircle className="h-3.5 w-3.5" />
@@ -349,8 +349,8 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                     onClick={() => setEventoTipo("sangria")}
                     className={`flex items-center justify-center gap-1 rounded-xl border py-2 text-xs font-bold ${
                       eventoTipo === "sangria"
-                        ? "border-[#EB5A1E] bg-[#FFF1EB] text-[#D14A13]"
-                        : "border-[#D4D4D8]"
+                        ? "border-[#630FFF] bg-[#40077C] text-white"
+                        : "border-white/25"
                     }`}
                   >
                     <ArrowDownCircle className="h-3.5 w-3.5" />
@@ -361,8 +361,8 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                     onClick={() => setEventoTipo("despesa_gaveta")}
                     className={`rounded-xl border py-2 text-xs font-bold ${
                       eventoTipo === "despesa_gaveta"
-                        ? "border-[#EB5A1E] bg-[#FFF1EB] text-[#D14A13]"
-                        : "border-[#D4D4D8]"
+                        ? "border-[#630FFF] bg-[#40077C] text-white"
+                        : "border-white/25"
                     }`}
                   >
                     Despesa
@@ -374,19 +374,19 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                     value={eventoValor}
                     onChange={(e) => setEventoValor(e.target.value)}
                     placeholder="Valor (ex.: 50,00)"
-                    className="tabular-nums rounded-xl border border-[#D4D4D8] px-3 text-sm"
+                    className="tabular-nums rounded-xl border border-white/25 px-3 text-sm"
                   />
                   <input
                     required
                     value={eventoMotivo}
                     onChange={(e) => setEventoMotivo(e.target.value)}
                     placeholder="Motivo (ex.: Depósito cofre)"
-                    className="rounded-xl border border-[#D4D4D8] px-3 text-sm"
+                    className="rounded-xl border border-white/25 px-3 text-sm"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#0B0B0C] py-2.5 text-xs font-bold text-white"
+                  className="w-full rounded-full bg-[#630FFF] py-2.5 text-xs font-bold text-white"
                 >
                   Registrar movimentação
                 </button>
@@ -396,17 +396,17 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
             {/* Coluna 2: Fechamento cego com contagem de notas e moedas */}
             <form
               onSubmit={enviarFechamento}
-              className="space-y-4 rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5"
+              className="space-y-4 rounded-[24px] bg-[#251B4C] shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5"
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-bold">Conferir e fechar caixa</h2>
-                <Lock className="h-4 w-4 text-[#EB5A1E]" />
+                <Lock className="h-4 w-4 text-[#38D9F5]" />
               </div>
 
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
                 {DENOMINACOES.map((d) => (
-                  <div key={d.label} className="rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-2">
-                    <label className="block text-[11px] font-bold text-[#3E3E44]">{d.label}</label>
+                  <div key={d.label} className="rounded-xl border border-white/15 bg-[#140E2B] p-2">
+                    <label className="block text-[11px] font-bold text-white/90">{d.label}</label>
                     <input
                       type="number"
                       min={0}
@@ -418,16 +418,16 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                         }))
                       }
                       placeholder="0"
-                      className="tabular-nums mt-1 w-full rounded-lg border border-[#D4D4D8] bg-white px-2 text-sm"
+                      className="tabular-nums mt-1 w-full rounded-lg border border-white/25 bg-[#251B4C] px-2 text-sm"
                     />
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3">
+              <div className="rounded-xl border border-white/15 bg-[#140E2B] p-3">
                 <div className="flex items-center justify-between text-xs">
                   <span>Soma das notas e moedas:</span>
-                  <span className="tabular-nums text-sm font-bold text-[#EB5A1E]">
+                  <span className="tabular-nums text-sm font-bold text-[#38D9F5]">
                     {formatarReais(totalNotasCentavos)}
                   </span>
                 </div>
@@ -439,13 +439,13 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                     value={contadoManual}
                     onChange={(e) => setContadoManual(e.target.value)}
                     placeholder={(totalNotasCentavos / 100).toFixed(2).replace(".", ",")}
-                    className="tabular-nums w-full rounded-xl border border-[#D4D4D8] bg-white px-3 text-sm font-bold"
+                    className="tabular-nums w-full rounded-xl border border-white/25 bg-[#251B4C] px-3 text-sm font-bold"
                   />
                 </div>
               </div>
 
               {diferencaDetectada && (
-                <div className="rounded-xl border border-[#F6D6A4] bg-[#FEF5E7] p-3 text-xs text-[#92400E]">
+                <div className="rounded-xl border border-[#8A5A1A] bg-[#3F2A10] p-3 text-xs text-[#FCD34D]">
                   <div className="flex items-center gap-1.5 font-bold">
                     <AlertTriangle className="h-4 w-4" />
                     <span>
@@ -468,11 +468,11 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                   value={justificativa}
                   onChange={(e) => setJustificativa(e.target.value)}
                   placeholder="Ex.: Troco dado a mais / moeda faltante"
-                  className="w-full rounded-xl border border-[#D4D4D8] px-3 text-sm"
+                  className="w-full rounded-xl border border-white/25 px-3 text-sm"
                 />
               </div>
 
-              <details className="rounded-xl border border-[#E4E4E7] bg-[#F5F5F6] p-3">
+              <details className="rounded-xl border border-white/15 bg-[#140E2B] p-3">
                 <summary className="cursor-pointer text-xs font-semibold">
                   Aprovação gerencial (acima do limite de diferença)
                 </summary>
@@ -482,21 +482,21 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
                     value={aprovadorEmail}
                     onChange={(e) => setAprovadorEmail(e.target.value)}
                     placeholder="E-mail da gerência"
-                    className="rounded-lg border border-[#D4D4D8] bg-white px-3 text-xs"
+                    className="rounded-lg border border-white/25 bg-[#251B4C] px-3 text-xs"
                   />
                   <input
                     type="password"
                     value={aprovadorSenha}
                     onChange={(e) => setAprovadorSenha(e.target.value)}
                     placeholder="Senha ou PIN"
-                    className="rounded-lg border border-[#D4D4D8] bg-white px-3 text-xs"
+                    className="rounded-lg border border-white/25 bg-[#251B4C] px-3 text-xs"
                   />
                 </div>
               </details>
 
               <button
                 type="submit"
-                className="w-full rounded-full bg-[#EB5A1E] py-3.5 text-sm font-bold text-white hover:bg-[#D14A13]"
+                className="w-full rounded-full bg-white py-3.5 text-sm font-bold text-[#630FFF] transition hover:bg-[#630FFF] hover:text-white"
               >
                 Conferir e fechar caixa
               </button>
@@ -505,12 +505,12 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
         )}
 
         {/* Histórico imutável de fechamentos */}
-        <section className="rounded-[24px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
+        <section className="rounded-[24px] bg-[#251B4C] shadow-[0_1px_4px_rgba(0,0,0,0.04)] p-5">
           <h2 className="mb-3 text-base font-bold">Histórico de turnos</h2>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E4E4E7] text-[#64646C]">
+                <tr className="border-b border-white/15 text-white/70">
                   <th className="py-2">Data</th>
                   <th className="py-2">Terminal / Operador</th>
                   <th className="py-2">Status</th>
@@ -521,11 +521,11 @@ export function CaixaClient({ sessao }: { sessao: ContextoSessao }) {
               </thead>
               <tbody>
                 {historico.map((h) => (
-                  <tr key={String(h.id)} className="border-b border-[#EAEAEF]">
+                  <tr key={String(h.id)} className="border-b border-white/10">
                     <td className="py-2.5">{formatarDataCurta(String(h.data_referencia))}</td>
                     <td className="py-2.5">
                       <p className="font-semibold">{String(h.terminal_nome)}</p>
-                      <p className="text-[11px] text-[#64646C]">
+                      <p className="text-[11px] text-white/70">
                         {String(h.operador_nome)} · {formatarDataHoraLocal(String(h.aberto_em))}
                       </p>
                     </td>

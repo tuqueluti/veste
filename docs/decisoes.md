@@ -43,6 +43,7 @@ Registro vivo das decisões técnicas adotadas durante a construção do **Veste
 - Datas de vencimento e competência (`vencimento`, `data_referencia`) são armazenadas como `DATE` local (`YYYY-MM-DD`).
 - Códigos internos e de barras (GTIN / EAN / Code 128) são armazenados como `TEXT` para preservar zeros à esquerda (`0078912345601`).
 
-## ADR-007 • Direção visual Bento Editorial (Referência aprovada pelo responsável)
-- **Paleta:** fundo `#ECECEC`, cartões brancos `#FFFFFF` (`rounded-[24px]`–`rounded-[28px]`), sub-cartões `#F5F5F6`, tinta/acento escuro `#0B0B0C` e cor assinatura laranja vermilion `#EB5A1E` (hover `#D14A13`).
-- **Componentes:** botões pill (`rounded-full`) com alvos mínimos de 44 px, sidebar flutuante em cartão branco no desktop e painel **Hoje** em Bento Grid com medidor semicircular segmentado (14 blocos), gráfico de barras verticais com marcador do dia, dial circular escuro (`#0B0B0C`) com arco laranja, card laranja de ação prioritária e gráfico comparativo por meio de pagamento.
+## ADR-007 • Direção visual Pear Dark-Purple Editorial (Referência `https://pear.app/`)
+- **Paleta:** modo escuro roxo-marinho profundo (`#1C1539`), roxo elétrico primário (`#630FFF`), roxo-ameixa de apoio (`#40077C`), superfícies `#251B4C` e `#110B24`, off-white quente `#F4F3F1`, anéis neon `#FF00B4 -> #ED2BFE -> #38D9F5` e CTAs em pílula branca (`.btn-light`: fundo `#FFFFFF`, texto `#630FFF`).
+- **Tipografia:** `Hedvig Letters Serif` para títulos display e wordmark `Veste`, pareada com `Manrope` (`tabular-nums`) para operação, grades, tabelas e botões.
+- **Navegação:** barra horizontal superior flutuante em pílula escura (`#110B24`) com item ativo em `#630FFF` luminoso (liberando largura extra no balcão 1366×768 e grades largas) e navegação inferior escura no celular. Etiquetas Code 128 e comprovantes térmicos mantêm fundo branco puro para leitura óptica e impressão.

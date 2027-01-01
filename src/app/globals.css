@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-sans), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), "Hedvig Letters Serif", Georgia, serif;
+}
+
 :root {
-  --bg-canvas: #ECECEC;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F5F5F6;
-  --border-soft: #E4E4E7;
-  --border-strong: #D4D4D8;
-  --ink-primary: #0B0B0C;
-  --ink-secondary: #64646C;
-  --ink-muted: #8E8E96;
-  --accent-700: #D14A13;
-  --accent-600: #EB5A1E;
-  --accent-50: #FFF1EB;
-  --status-ok-bg: #EAF6EE;
-  --status-ok-ink: #166534;
-  --status-warn-bg: #FFF3E6;
-  --status-warn-ink: #9A3412;
-  --status-err-bg: #FDF0EE;
-  --status-err-ink: #991B1B;
+  --pear-primary: #630FFF;
+  --pear-primary-hover: #762BFF;
+  --pear-supporting: #40077C;
+  --pear-bg: #1C1539;
+  --pear-surface: #251B4C;
+  --pear-surface-alt: #140E2B;
+  --pear-ink: #110B24;
+  --pear-warm: #F4F3F1;
+  --pear-pink: #FF00B4;
+  --pear-magenta: #ED2BFE;
+  --pear-cyan: #38D9F5;
+  --pear-border: rgba(255, 255, 255, 0.14);
 }
 
 * {
@@ -28,23 +28,50 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--pear-bg);
+  color: #ffffff;
+  font-family: var(--font-sans), "Manrope", ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   max-width: 100vw;
+}
+
+.font-display {
+  font-family: var(--font-serif), "Hedvig Letters Serif", Georgia, serif;
+  font-weight: 400;
+}
+
+.pear-hero-bg {
+  background: radial-gradient(
+    162.11% 141.42% at 100% 0%,
+    #630FFF 0%,
+    #6520D0 22%,
+    #40077C 56%,
+    #2E0E5B 100%
+  );
+}
+
+.pear-glow {
+  box-shadow:
+    0 0 14px 1px rgba(99, 15, 255, 0.5),
+    0 0 28px 2px rgba(99, 15, 255, 0.28);
+}
+
+.pear-nav-shadow {
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+/* Foco de teclado de alto contraste (ciano Pear --ring) */
 :focus-visible {
-  outline: 2px solid var(--accent-600);
+  outline: 2px solid #38D9F5;
   outline-offset: 2px;
 }
 
+/* Alvos táteis mínimos acessíveis */
 button,
 [role="button"],
 a.btn-touch,
@@ -54,11 +81,18 @@ textarea {
   min-height: 44px;
 }
 
+/* Contraste padrão de selects nativos no tema escuro */
+select option {
+  background-color: #1C1539;
+  color: #ffffff;
+}
+
 @media print {
   .no-print {
     display: none !important;
   }
   body {
-    background: #ffffff;
+    background: #ffffff !important;
+    color: #111827 !important;
   }
 }

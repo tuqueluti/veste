@@ -6,6 +6,7 @@ test.describe("Veste — Testes de Ponta a Ponta no Balcão", () => {
   }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto("/entrar");
+    await page.screenshot({ path: "test-results/verificacao-desktop-entrar.png" });
 
     // 1. Escolhe "Experimentar com peças fictícias" -> entra como Caixa (Juliana) direto em /vender
     await page.getByRole("button", { name: /Experimentar com peças fictícias/i }).click();
@@ -70,15 +71,15 @@ test.describe("Veste — Testes de Ponta a Ponta no Balcão", () => {
     await expect(page.getByText("Calça Jeans Wide Leg")).toBeVisible();
 
     // 5. Fecha o turno no Caixa com o valor exato esperado na gaveta (R$ 100,00 fundo + R$ 142,82 = R$ 242,82)
-    await page.getByRole("link", { name: "Caixa" }).click();
+    await page.getByRole("link", { name: "Caixa", exact: true }).click();
     await expect(page).toHaveURL(/\/caixa/);
     await page.getByPlaceholder("0,00", { exact: true }).fill("242,82");
     await page.getByRole("button", { name: /Conferir e fechar caixa/i }).click();
     await expect(page.getByText(/Caixa fechado! Esperado R\$ 242,82/i)).toBeVisible();
     await page.screenshot({ path: "test-results/verificacao-desktop-caixa.png" });
 
-    // 6. Confere o novo Painel Hoje no layout Bento
-    await page.getByRole("link", { name: "Hoje" }).click();
+    // 6. Confere o novo Painel Hoje no layout Pear
+    await page.getByRole("link", { name: "Hoje", exact: true }).click();
     await expect(page).toHaveURL(/\/hoje/);
     await expect(page.getByText("Resumo de Vendas")).toBeVisible();
     await page.screenshot({ path: "test-results/verificacao-desktop-hoje.png" });
