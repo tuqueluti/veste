@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <rect width="300" height="400" fill="#F3F0EA"/>
+  <rect x="24" y="24" width="252" height="352" rx="12" fill="#EAE5DC"/>
+  <path d="M110 86 L190 86 L234 328 L66 328 Z" fill="#D6C5AE" stroke="#A6937A" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="108" y="84" width="84" height="18" rx="3" fill="#C4B196" stroke="#A6937A" stroke-width="2"/>
+  <line x1="132" y1="102" x2="112" y2="328" stroke="#BBA68B" stroke-width="2"/>
+  <line x1="150" y1="102" x2="150" y2="328" stroke="#BBA68B" stroke-width="2"/>
+  <line x1="168" y1="102" x2="188" y2="328" stroke="#BBA68B" stroke-width="2"/>
+  <text x="150" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" letter-spacing="2" fill="#565E66">SAIA MIDI LINHO</text>
+</svg>

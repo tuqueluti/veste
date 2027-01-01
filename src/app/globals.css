@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F8F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1EFEA;
+  --border-soft: #E5E2DB;
+  --border-strong: #CFCBC1;
+  --ink-primary: #1C2024;
+  --ink-secondary: #565E66;
+  --ink-muted: #6C757D;
+  --petrol-700: #0B4749;
+  --petrol-600: #0F5C5E;
+  --petrol-50: #E9F4F4;
+  --status-ok-bg: #EAF6EE;
+  --status-ok-ink: #166534;
+  --status-warn-bg: #FEF5E7;
+  --status-warn-ink: #92400E;
+  --status-err-bg: #FDF0EE;
+  --status-err-ink: #991B1B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Foco de teclado altamente visível em todos os controles interativos */
+:focus-visible {
+  outline: 2px solid var(--petrol-600);
+  outline-offset: 2px;
+}
+
+/* Alvos táteis mínimos acessíveis */
+button,
+[role="button"],
+a.btn-touch,
+input,
+select,
+textarea {
+  min-height: 44px;
+}
+
+/* Impressão limpa de etiquetas e comprovantes */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+}

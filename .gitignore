@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.veste-data/
+.env
+.env.local
+playwright-report/
+test-results/
+*.log
+tsconfig.tsbuildinfo
+backups/*.json
+backups/*.sql
