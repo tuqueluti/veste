@@ -736,8 +736,8 @@ export function VenderClient({ sessao }: { sessao: ContextoSessao }) {
       </div>
 
       {/* Rodapé da sacola: totais e ação principal */}
-      <div className="border-t border-white/15 bg-[#251B4C] p-4">
-        <div className="mb-3 space-y-1 text-xs">
+      <div className="border-t border-white/15 bg-[#251B4C] p-3">
+        <div className="mb-2 space-y-1 text-xs">
           <div className="flex justify-between text-white/70">
             <span>Subtotal</span>
             <span className="tabular-nums font-medium">{formatarReais(subtotalSacola)}</span>
@@ -750,13 +750,13 @@ export function VenderClient({ sessao }: { sessao: ContextoSessao }) {
               </span>
             </div>
           )}
-          <div className="flex justify-between border-t border-white/15 pt-2 text-base font-bold text-white">
+          <div className="flex justify-between border-t border-white/15 pt-1.5 text-base font-bold text-white">
             <span>Total</span>
             <span className="tabular-nums">{formatarReais(totalSacola)}</span>
           </div>
         </div>
 
-        <div className="mb-2.5 grid grid-cols-3 gap-1.5">
+        <div className="mb-2 grid grid-cols-3 gap-1.5">
           <button
             type="button"
             disabled={sacola.length === 0}
@@ -845,7 +845,7 @@ export function VenderClient({ sessao }: { sessao: ContextoSessao }) {
       }
     >
       {/* Layout principal 1366×768: catálogo + sacola fixa à direita */}
-      <div className="flex min-h-[calc(100vh-105px)] flex-col lg:flex-row">
+      <div className="flex min-h-[calc(100vh-176px)] flex-col lg:flex-row">
         {/* Coluna de busca e grade de peças */}
         <section className="min-w-0 flex-1 p-4 lg:p-5">
           {feedback && (
@@ -955,9 +955,9 @@ export function VenderClient({ sessao }: { sessao: ContextoSessao }) {
         {/* Sacola fixa à direita no computador */}
         <aside
           aria-label="Sacola de compras"
-          className="hidden w-[364px] shrink-0 p-4 pl-0 lg:block"
+          className="hidden w-[364px] shrink-0 p-3 pl-0 lg:block"
         >
-          <div className="sticky top-3 h-[calc(100vh-124px)] overflow-hidden rounded-[26px] bg-[#251B4C] shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+          <div className="sticky top-[74px] h-[calc(100vh-192px)] overflow-hidden rounded-[26px] bg-[#251B4C] border border-white/15 shadow-[0_2px_16px_rgba(0,0,0,0.28)]">
             {painelSacola}
           </div>
         </aside>
